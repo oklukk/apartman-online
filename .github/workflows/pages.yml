@@ -45,6 +45,7 @@ jobs:
       - run: npm run test:learning
       - run: npm run test:xp
       - run: npm run test:xp-level
+      - run: npm run test:xp-deferred
   build:
     runs-on: ubuntu-latest
     steps:

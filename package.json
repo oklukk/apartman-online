@@ -21,7 +21,8 @@
     "test:a2-npc": "node tests/a2-npc-catalog.mjs",
     "test:learning": "node tests/learning.mjs",
     "test:xp": "node tests/xp-progression.mjs",
-    "test:xp-level": "node tests/xp-progression.mjs --level-transitions"
+    "test:xp-level": "node tests/xp-progression.mjs --level-transitions",
+    "test:xp-deferred": "node tests/xp-deferred.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",
