@@ -406,5 +406,7 @@ assert.match(files[12],/_a22a_passive_learning_foundation\.sql$/);
   assert.deepEqual(await hashes(stable),Object.fromEntries(stable.map(t=>[t.schemaname+'.'+t.tablename,before[t.schemaname+'.'+t.tablename]])));
   assert.equal(await scalar('select count(*)::int from private.actor_skills where actor_id=$1 and xp<>0',[bot]),0);
  });
- console.log(`${count} A2-2c disposable deferred/progress groups passed. Production OFF; no real Auth/MFA/Realtime.`);
+ const {runTrustedLearningUpgrade}=await import('./trusted-learning-upgrade.mjs');
+ await runTrustedLearningUpgrade({db,check});
+ console.log(`${count} A2-2c disposable deferred/progress groups passed (33 original + d/2 upgrade preservation). Production OFF; no real Auth/MFA/Realtime.`);
 }finally{await db.end();await admin.query('drop database apartman_a22b_xp with(force)');await admin.end();}

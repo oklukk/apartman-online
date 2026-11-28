@@ -94,3 +94,5 @@ PR #26 seviye3 revizyonu: [Geç gelen başarıların XP'siz ve denetlenebilir uz
 A2-2c: [Tam ertelenen XP ödülleri, faaliyet hakkı ve kontrollü0–6 ilerlemesi](docs/game-systems-stage1/A2_2C_DEFERRED_REWARDS.md). `npm run test:xp-deferred` yalnız disposable DB'de çalışır; üretim ve C runtime kapalı, gerçek ödeme cron'u/worker'ı yoktur.
 
 A2-2d/1: [12 başlangıç modülü / 24 senaryo ve yalıtılmış öğrenme arayüzü](docs/game-systems-stage1/A2_2D1_LEARNING_PREVIEW.md). Yalnız yerel inceleme girişinde çalışır; üretim menüsü, gerçek başarı, XP, içerik seed'i veya canlı bağlantı açılmaz. Yeni kontroller: `npm run test:learning-ui`, `npm run test:learning-browser` (önce yerel inceleme sunucusu).
+
+A2-2d/2: [Kapalı sunucu değerlendirmesi ve tekil kanıt](docs/game-systems-stage1/A2_2D2_TRUSTED_LEARNING.md), [gerçek/sentetik test ayrımı](docs/game-systems-stage1/A2_2D2_VERIFICATION.md). `npm run test:learning-server` disposable SQL; `npm run test:learning-auth` yalnız geçici yerel GoTrue+PG ile gerçek Auth HTTP kabulüdür. Üretim adaptörü, içerik veya XP açılmaz; canlı bağlantı/seed/deploy yoktur.
