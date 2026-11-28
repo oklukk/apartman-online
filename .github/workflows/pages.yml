@@ -46,9 +46,10 @@ jobs:
       - run: npm run test:xp
       - run: npm run test:xp-level
       - run: npm run test:xp-deferred
+      - run: npm run test:timed
       - run: npm run test:learning-server
       - name: Disposable Supabase Auth HTTP acceptance (no hosted credentials)
-        run: npm run test:learning-auth
+        run: npm run test:timed-auth
   build:
     runs-on: ubuntu-latest
     steps:
@@ -61,6 +62,7 @@ jobs:
       - run: npm test
       - run: npm run test:ui
       - run: npm run test:learning-ui
+      - run: npm run test:timed-ui
       - name: Bağlantı değişkenlerini doğrula
         if: github.event_name != 'pull_request'
         env:

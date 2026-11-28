@@ -14,7 +14,7 @@ export async function bootstrap(db,{realAuth=false}={}){
  create schema cron;create table cron.job(id bigint generated always as identity,jobname text unique,schedule text,command text);
  create function cron.schedule(n text,s text,c text)returns bigint language sql as $$insert into cron.job(jobname,schedule,command)values(n,s,c)returning id$$;`);
  const files=(await readdir('supabase/migrations')).filter(f=>f.endsWith('.sql')).sort();
- if(files.length!==17||!files[16].endsWith('_a22d2_trusted_learning_evidence.sql'))throw Error('Review migration list before testing');
+ if(files.length<17||!files[16].endsWith('_a22d2_trusted_learning_evidence.sql'))throw Error('Review migration list before testing');
  for(const f of files.slice(0,16)){
   await db.query('begin');await db.query((await readFile('supabase/migrations/'+f,'utf8')).replace(/create extension if not exists pg_cron with schema pg_catalog;/g,''));await db.query('commit');
  }

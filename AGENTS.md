@@ -74,3 +74,12 @@
 - `apartman_learning_evaluator` NOLOGIN capability'sini authenticated/service_role/personelle paylaşma; yalnız üç dar private işlem içindir, eski XP owner fonksiyonlarını açma. Aktivasyon test helper'ı runtime kilit sırasını korur; GUC/JWT bypass ekleme.
 - `learning_success_evidence` mevcut `learning_source_id` claim'inin audit çocuğudur; ikinci kaynak veya XP bakiyesi değildir. Eski verified-XP namespace çakışmasını otomatik taşıma/ödüllendirme. Draft/preview gerçek başarı değildir; gerçek kanıt da XP değildir.
 - `test:learning-server`, `test:learning-auth` ve populated XP upgrade kontrolünü koru. Auth HTTP testini sentetik SQL/JWKS'den; yerel GoTrue kabulünü hosted MFA/Realtime/Edge kabulünden ayır. Test runner canlı config okumaz, yalnız kendi disposable kaynaklarını temizler.
+
+## Kapalı süreli öğrenme prototipi
+
+- Yeni `timed_learning_v1` modeli yalnız disposable laboratuvarda açıktır; eski sınav, başarı kapısı ve70/110/uygulama kotalarını bu modele taşıma. Tarihsel politika ve makbuzları değiştirme.
+- `actor_skills`, `xp_source_claims`, `xp_award_receipts` ve `xp_progress_history` tek kanonik zincirdir. Aktör genelinde tek aktif faaliyet; sunucu süresi, tamamlanma gününde Türkiye takvimi ve100/35/15 aşağı yuvarlama zorunludur.
+- Eski unpaid entitlement bulunan alanda geçiş kapalıdır; bekleyen ödülü sessizce silme/yeniden yorumlama. Yeni opt-in sadece doğrulanmış eski prefix hash'ini saklar; ikinci XP bakiyesi oluşturma.
+- `apartman_timed_learner` sadece iki dar kapalı işlem içindir; API/personel/service_role'a verme. Auth HTTP+SQL session, üyelik, yaptırım ve cüzdan denetimleri korunur. Deferred A1/makbuz kontrolleri dar owner kabuğunda doğrulanır; tablo izinlerini açma.
+- `preview:timed` sentetik kimlikli yerel laboratuvar, `test:timed-auth` gerçek disposable GoTrue kabulüdür. Test saati sahibin yalnız disposable DB'de değiştirdiği fonksiyondur; istemci tarihi/GUC ile üretim süresi atlanamaz.
+- `test:timed`, `test:timed-ui`, `test:timed-auth`, populated upgrade ve mevcut paketler korunur. Üretim App/navigasyonu, gerçek NPC, canlı migration/XP/OP/seed/deploy ayrı onay olmadan açılmaz.

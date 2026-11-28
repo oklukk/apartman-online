@@ -26,7 +26,12 @@
     "test:learning": "node tests/learning.mjs",
     "test:xp": "node tests/xp-progression.mjs",
     "test:xp-level": "node tests/xp-progression.mjs --level-transitions",
-    "test:xp-deferred": "node tests/xp-deferred.mjs"
+    "test:xp-deferred": "node tests/xp-deferred.mjs",
+    "preview:timed": "node tools/serve-timed-preview.mjs",
+    "test:timed": "node tests/timed-learning.mjs",
+    "test:timed-ui": "tsc -p tsconfig.timed-preview.json && node tests/timed-ui.mjs",
+    "test:timed-auth": "node tools/test-learning-auth.mjs --timed",
+    "test:timed-browser": "python3 tools/check-timed-preview.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",

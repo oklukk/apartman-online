@@ -1,0 +1,12 @@
+{
+  "base": "62fe3a3fafbef08f863291cc2c0ed205e790d9e0",
+  "files": 30,
+  "byte_identical": true,
+  "new_prototype_imported_by_production": false,
+  "assets": {
+    "index.html": "592495e73f04e6f5b17078dccdc506828b5d4892fcedb8273880c6c03ff459db",
+    "assets/index-Dj3F29US.js": "9a9b7b53b236e55a59d205b25e10444ca9f96b0f88646d5dd4b4370f6bd498b4",
+    "assets/StaffOperations-DYI-dgL4.js": "28da03815c6a14da24d81191c6ecd785754b80304d2a2156fb319ab8e92b4803",
+    "assets/index-V7Vx4Q3k.css": "dc9626413840ab4a894626623e6017f32837d24923ba50e0a6fd78d5d74fbc2e"
+  }
+}

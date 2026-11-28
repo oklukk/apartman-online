@@ -1,0 +1,28 @@
+import {useCallback,useEffect,useRef,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {AppShell} from '../../../src/components/AppShell';
+import {TimedSkills} from '../../../src/components/timed/TimedSkills';
+import {CharacterJournal} from '../../../src/components/timed/CharacterJournal';
+import {useAppearance} from '../../../src/useAppearance';
+import type {PublicJournal,TimedCommand,TimedResult,TimedState} from '../../../src/timed/model';
+import '../../../src/style.css';
+import '../../../src/components/timed/timed.css';
+async function api(path:string,body:unknown={}){const res=await fetch(import.meta.env.BASE_URL+'__timed-preview__/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Apartman-Preview':'timed'},body:JSON.stringify(body)});if(!res.ok)throw Error('Durum doğrulanamadı. İşlem sonucunu kontrol etmek için yeniden yükle.');return res.json();}
+function Preview(){
+ const {theme,setTheme}=useAppearance();const[data,setData]=useState<TimedState>(),[journal,setJournal]=useState<PublicJournal>(),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState(''),[route,setRoute]=useState(location.hash),[viewer,setViewer]=useState('a');const sending=useRef(false);
+ const section=route.includes('kutuphane')?'library':(route.includes('gunluk')||route.includes('profilim'))?'journal':'skills';
+ const refresh=useCallback(()=>{if(sending.current)return;sending.current=true;setBusy(true);void api('state').then(v=>{setData(v);setError('');}).catch(e=>setError(e.message)).finally(()=>{sending.current=false;setBusy(false);});},[]);
+ useEffect(()=>{refresh();const focus=()=>refresh(),hash=()=>{setRoute(location.hash);refresh();};window.addEventListener('focus',focus);window.addEventListener('hashchange',hash);return()=>{window.removeEventListener('focus',focus);window.removeEventListener('hashchange',hash);};},[refresh]);
+ const perform=async(body:TimedCommand)=>{if(sending.current)return;sending.current=true;setBusy(true);setError('');try{const r:TimedResult=await api('command',body);setData(r.state);setMessage(r.message||'Önceki işlem sonucu gösteriliyor.');}catch(e){setError((e as Error).message);}finally{sending.current=false;setBusy(false);}};
+ const lab=async(action:string,value?:unknown)=>{if(sending.current)return;sending.current=true;setBusy(true);try{await api('lab',{action,value});setJournal(undefined);setData(await api('state'));if(action==='viewer')setViewer(String(value));setError('');setMessage('İzole test durumu güncellendi.');}catch(e){setError((e as Error).message);}finally{sending.current=false;setBusy(false);}};
+ return <AppShell route={{page:'home',section:'yetenekler'}} access={{authenticated:true,resident:false,staff:false}} name={data?.username||'Karakter'} userId={data?.profileId} building="Çınar Apartmanı · izole önizleme" live="Yalnız disposable PostgreSQL" busy={busy} theme={theme} onTheme={setTheme} onSignOut={()=>{void lab('reconnect');}}>
+ <div className="timed-prototype"><aside className="timed-boundary"><strong>Kapalı prototip · canlı oyun bağlantısı yok</strong><details><summary>Test sınırları</summary><p>Örnek hesap ve test bütçesi kullanılır. İşlemler gerçek disposable PostgreSQL'de kaydedilir; bu önizlemede Auth kimliği sentetiktir. Gerçek yerel Auth ayrı test edilir.</p></details></aside>
+ <details className="timed-lab"><summary>İzole test araçları · normal oynanışın parçası değil</summary><p>Başlangıç test bütçesi 2.000 OP; canlı oyunun başlangıç parası değişmedi.</p><div><label>Tema<select aria-label="Tema" value={theme} onChange={e=>setTheme(e.target.value)}><option value="system">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label><label>Test oyuncusu<select aria-label="Test oyuncusu" value={viewer} disabled={busy} onChange={e=>{void lab('viewer',e.target.value);}}><option value="a">Deniz</option><option value="b">Ece</option></select></label>{[2,3,4,5,24].map(h=><button className="secondary" type="button" disabled={busy} key={h} onClick={()=>{void lab('advance',h);}}>Test saati +{h} sa</button>)}<button className="secondary" type="button" disabled={busy} onClick={()=>{void lab('reconnect');}}>Test oturumuna yeniden bağlan</button></div></details>
+ <header className="timed-heading"><span className="eyebrow">Dairem</span><h1>{section==='skills'?'Yetenekler':section==='library'?'Kitapçı ve kütüphane':'Karakter günlüğü'}</h1><span className="timed-balance">Test bakiyesi: <strong>{data?.walletBalance??'…'} OP</strong></span></header>
+ <nav className="section-nav" aria-label="Prototip alt bölümleri">{[['yetenekler','Yetenekler','skills'],['kutuphane','Kitapçı / Kütüphane','library'],['gunluk','Profil / Günlük','journal']].map(([key,label,id])=><a key={key} href={'#/dairem/'+key} aria-current={section===id?'page':undefined}>{label}</a>)}</nav>
+ {error&&<p role="alert">{error}<button type="button" className="secondary" onClick={refresh}>Yeniden kontrol et</button></p>}{message&&<p role="status">{message}</p>}
+ {!data?<p role="status">Yeteneklerin hazırlanıyor…</p>:section==='journal'?<><button type="button" className="secondary" disabled={busy} onClick={()=>{void api('journal',{other:!journal}).then(setJournal).catch(e=>setError(e.message));}}>{journal?'Kendi günlüğüm':'Komşumun günlüğünü gör'}</button><CharacterJournal data={journal||data}/></>:<TimedSkills data={data} section={section} busy={busy||!!error} onCommand={c=>{void perform(c);}} onRefresh={refresh}/>}
+ </div></AppShell>;
+}
+if(!location.hash)location.hash='#/dairem/yetenekler';
+createRoot(document.getElementById('preview-root')!).render(<Preview/>);
