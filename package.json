@@ -14,6 +14,8 @@
     "test:ui": "node tests/ui-render.mjs",
     "test:learning-ui": "tsc -p tsconfig.learning-preview.json && node tests/learning-preview-ui.mjs",
     "test:learning-browser": "python3 tools/check-learning-preview.py",
+    "test:learning-server": "node tests/trusted-learning.mjs",
+    "test:learning-auth": "node tools/test-learning-auth.mjs",
     "test:rbac": "node tests/rbac.mjs",
     "test:advanced": "node tests/advanced-admin.mjs",
     "test:a1": "node tests/a1-persistence.mjs",

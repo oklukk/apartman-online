@@ -66,3 +66,11 @@
 - Öğrenme bileşenlerinin üretim girişi/taşıyıcısı yoktur. `preview-pass`, bellek içi deneme veya örnek ilerleme gerçek tamamlanma/XP yetkisi sayılmaz. d/2 güvenlik ve d/3 tam yol ayrı incelemelerdir.
 - Demo cevap fixture'ını src/public'e taşıma, tarayıcıya bundle etme veya gerçek gizli değerlendirme anahtarı diye sunma. Soru/varyant değişikliği kararlı mantıksal modül kodunu yenilemez.
 - `test:learning-ui` ve gerçek Chromium `test:learning-browser` localhost yalıtılmış giriş içindir; uzak Supabase'e bağlama. Gerçek API/kimlik/güvenlik/XP kodunu veya eski migration'ları bu UI dilimi için değiştirme.
+
+## A2-2d/2 kapalı güvenilir değerlendirme
+
+- `server/learning` yalnız disposable adaptördür; issuer/DB whitelist'ini, runtime veya `synthetic_disposable` içerik sınırını üretim yetkisi gibi gevşetme. Public RPC, Edge deploy veya gerçek UI bağlantısı ayrı onay/inceleme ister.
+- Gerçek kimlik `getClaims(token)` + `getUser(token)` ile doğrulanır; imza kontrolü session iptali değildir. Mutasyonda güncel Auth session/user, üyelik ve yaptırım yeniden denetlenir. Body/metadata, actor/user/rol/XP yetkisi sağlayamaz.
+- `apartman_learning_evaluator` NOLOGIN capability'sini authenticated/service_role/personelle paylaşma; yalnız üç dar private işlem içindir, eski XP owner fonksiyonlarını açma. Aktivasyon test helper'ı runtime kilit sırasını korur; GUC/JWT bypass ekleme.
+- `learning_success_evidence` mevcut `learning_source_id` claim'inin audit çocuğudur; ikinci kaynak veya XP bakiyesi değildir. Eski verified-XP namespace çakışmasını otomatik taşıma/ödüllendirme. Draft/preview gerçek başarı değildir; gerçek kanıt da XP değildir.
+- `test:learning-server`, `test:learning-auth` ve populated XP upgrade kontrolünü koru. Auth HTTP testini sentetik SQL/JWKS'den; yerel GoTrue kabulünü hosted MFA/Realtime/Edge kabulünden ayır. Test runner canlı config okumaz, yalnız kendi disposable kaynaklarını temizler.
