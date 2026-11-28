@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["tests/fixtures/learning-preview/entry.tsx", "src/vite-env.d.ts"]
+}

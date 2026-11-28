@@ -1,0 +1,665 @@
+{
+  "environment": "isolated synthetic preview; NOT real Auth/MFA/Realtime or XP acceptance",
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "screenshots": {
+    "overview-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 2908,
+        "non_dominant_fraction": 0.5175
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 170,
+          "non_dominant_fraction": 0.1513
+        }
+      }
+    },
+    "selection-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1857,
+        "non_dominant_fraction": 0.6235
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 205,
+          "non_dominant_fraction": 0.1328
+        }
+      }
+    },
+    "selection-feedback-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1730,
+        "non_dominant_fraction": 0.5816
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 189,
+          "non_dominant_fraction": 0.2906
+        }
+      }
+    },
+    "ordering-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1820,
+        "non_dominant_fraction": 0.5725
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 235,
+          "non_dominant_fraction": 0.2258
+        }
+      }
+    },
+    "matching-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1762,
+        "non_dominant_fraction": 0.6017
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 215,
+          "non_dominant_fraction": 0.1983
+        }
+      }
+    },
+    "pending-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 986,
+        "non_dominant_fraction": 0.2778
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 221,
+          "non_dominant_fraction": 0.1382
+        }
+      }
+    },
+    "paid-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 986,
+        "non_dominant_fraction": 0.2762
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 221,
+          "non_dominant_fraction": 0.1382
+        }
+      }
+    },
+    "level3-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 791,
+        "non_dominant_fraction": 0.2061
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 184,
+          "non_dominant_fraction": 0.085
+        }
+      }
+    },
+    "error-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 2047,
+        "non_dominant_fraction": 0.529
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 170,
+          "non_dominant_fraction": 0.1317
+        }
+      }
+    },
+    "loading-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 2116,
+        "non_dominant_fraction": 0.4993
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 170,
+          "non_dominant_fraction": 0.1317
+        }
+      }
+    },
+    "overview-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 2938,
+        "non_dominant_fraction": 0.5174
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 160,
+          "non_dominant_fraction": 0.1513
+        }
+      }
+    },
+    "selection-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1799,
+        "non_dominant_fraction": 0.6234
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 194,
+          "non_dominant_fraction": 0.1328
+        }
+      }
+    },
+    "selection-feedback-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1727,
+        "non_dominant_fraction": 0.5815
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 179,
+          "non_dominant_fraction": 0.2906
+        }
+      }
+    },
+    "ordering-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1760,
+        "non_dominant_fraction": 0.5725
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 221,
+          "non_dominant_fraction": 0.2258
+        }
+      }
+    },
+    "matching-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1719,
+        "non_dominant_fraction": 0.6016
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 205,
+          "non_dominant_fraction": 0.1983
+        }
+      }
+    },
+    "pending-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 961,
+        "non_dominant_fraction": 0.2775
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 209,
+          "non_dominant_fraction": 0.1382
+        }
+      }
+    },
+    "paid-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 961,
+        "non_dominant_fraction": 0.2759
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 209,
+          "non_dominant_fraction": 0.1382
+        }
+      }
+    },
+    "level3-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 778,
+        "non_dominant_fraction": 0.2059
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 176,
+          "non_dominant_fraction": 0.085
+        }
+      }
+    },
+    "error-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 2035,
+        "non_dominant_fraction": 0.529
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 161,
+          "non_dominant_fraction": 0.1317
+        }
+      }
+    },
+    "loading-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 2099,
+        "non_dominant_fraction": 0.4993
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 161,
+          "non_dominant_fraction": 0.1317
+        }
+      }
+    },
+    "overview-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 3251,
+        "non_dominant_fraction": 0.5898
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 205,
+          "non_dominant_fraction": 0.086
+        }
+      }
+    },
+    "selection-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2893,
+        "non_dominant_fraction": 0.4506
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 215,
+          "non_dominant_fraction": 0.0724
+        }
+      }
+    },
+    "selection-feedback-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 1870,
+        "non_dominant_fraction": 0.4268
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 188,
+          "non_dominant_fraction": 0.3007
+        }
+      }
+    },
+    "ordering-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2746,
+        "non_dominant_fraction": 0.4057
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 234,
+          "non_dominant_fraction": 0.123
+        }
+      }
+    },
+    "matching-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2702,
+        "non_dominant_fraction": 0.4084
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 221,
+          "non_dominant_fraction": 0.1084
+        }
+      }
+    },
+    "pending-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 1706,
+        "non_dominant_fraction": 0.4251
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 213,
+          "non_dominant_fraction": 0.1261
+        }
+      }
+    },
+    "paid-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 1707,
+        "non_dominant_fraction": 0.4248
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 213,
+          "non_dominant_fraction": 0.1261
+        }
+      }
+    },
+    "level3-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2641,
+        "non_dominant_fraction": 0.419
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 179,
+          "non_dominant_fraction": 0.0792
+        }
+      }
+    },
+    "error-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2049,
+        "non_dominant_fraction": 0.3767
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 206,
+          "non_dominant_fraction": 0.0483
+        }
+      }
+    },
+    "loading-1440-light": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2114,
+        "non_dominant_fraction": 0.3767
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 206,
+          "non_dominant_fraction": 0.0483
+        }
+      }
+    },
+    "overview-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 3256,
+        "non_dominant_fraction": 0.5898
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 197,
+          "non_dominant_fraction": 0.086
+        }
+      }
+    },
+    "selection-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2912,
+        "non_dominant_fraction": 0.4505
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 204,
+          "non_dominant_fraction": 0.0724
+        }
+      }
+    },
+    "selection-feedback-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 1861,
+        "non_dominant_fraction": 0.4267
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 181,
+          "non_dominant_fraction": 0.3007
+        }
+      }
+    },
+    "ordering-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2734,
+        "non_dominant_fraction": 0.4068
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 223,
+          "non_dominant_fraction": 0.123
+        }
+      }
+    },
+    "matching-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2704,
+        "non_dominant_fraction": 0.4083
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 210,
+          "non_dominant_fraction": 0.1084
+        }
+      }
+    },
+    "pending-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 1661,
+        "non_dominant_fraction": 0.425
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 205,
+          "non_dominant_fraction": 0.1261
+        }
+      }
+    },
+    "paid-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 1662,
+        "non_dominant_fraction": 0.4246
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 205,
+          "non_dominant_fraction": 0.1261
+        }
+      }
+    },
+    "level3-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2632,
+        "non_dominant_fraction": 0.4189
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 170,
+          "non_dominant_fraction": 0.0792
+        }
+      }
+    },
+    "error-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2054,
+        "non_dominant_fraction": 0.3767
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 197,
+          "non_dominant_fraction": 0.0483
+        }
+      }
+    },
+    "loading-1440-dark": {
+      "pixels": [
+        1440,
+        944
+      ],
+      "viewport": {
+        "colors": 2117,
+        "non_dominant_fraction": 0.3767
+      },
+      "regions": {
+        "visible-content": {
+          "colors": 197,
+          "non_dominant_fraction": 0.0483
+        }
+      }
+    }
+  },
+  "checks": [
+    "wrong answer feedback, hash history, focus, sequential unlock; trial pass never changes XP snapshots",
+    "all 12 logical modules / 24 variants solved using native controls; variants do not duplicate local pass; refresh resets trial state",
+    "private answer GET/raw/FS denied; public question transport excludes answer feedback; fake completion/XP body rejected (not an authenticated proof test)",
+    "network/malformed responses preserve inputs without success; parallel form submits coalesced; leaving aborts late result",
+    "keyboard-operable ordering add/move/remove; incomplete answers cannot submit",
+    "320/390/768/1440 light+dark: no horizontal overflow; real screenshots with pixel guards; keyboard focus, reduced-motion emulation",
+    "existing Daire/İşler/Cüzdan links and fixture-only sign-out gate preserved; not real Auth acceptance",
+    "zero remote requests / zero browser page errors; no Supabase or production transport"
+  ]
+}

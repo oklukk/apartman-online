@@ -92,3 +92,5 @@ A2-2b: [Onaylı XP politikası ve kapalı ilerleme altyapısı](docs/game-system
 PR #26 seviye3 revizyonu: [Geç gelen başarıların XP'siz ve denetlenebilir uzlaşması](docs/game-systems-stage1/A2_2B_LEVEL3_REVIEW.md). `npm run test:xp-level` yeni senaryoları disposable DB'de sınar; canlı aktivasyon hâlâ kapalıdır.
 
 A2-2c: [Tam ertelenen XP ödülleri, faaliyet hakkı ve kontrollü0–6 ilerlemesi](docs/game-systems-stage1/A2_2C_DEFERRED_REWARDS.md). `npm run test:xp-deferred` yalnız disposable DB'de çalışır; üretim ve C runtime kapalı, gerçek ödeme cron'u/worker'ı yoktur.
+
+A2-2d/1: [12 başlangıç modülü / 24 senaryo ve yalıtılmış öğrenme arayüzü](docs/game-systems-stage1/A2_2D1_LEARNING_PREVIEW.md). Yalnız yerel inceleme girişinde çalışır; üretim menüsü, gerçek başarı, XP, içerik seed'i veya canlı bağlantı açılmaz. Yeni kontroller: `npm run test:learning-ui`, `npm run test:learning-browser` (önce yerel inceleme sunucusu).

@@ -1,0 +1,317 @@
+{
+  "notice": "PRIVATE TO LOCAL REVIEW SERVER. Public-repo fixtures are NOT secret production rubrics. Never bundle/serve this file.",
+  "keys": {
+    "plumbing.starter.safe_valve/review-1": {
+      "moduleCode": "plumbing.starter.safe_valve",
+      "version": 1,
+      "kind": "selection",
+      "expected": {
+        "choice": "choice_ae308b75"
+      },
+      "passFeedback": "Yerel vana doğru seçim: yalnız ilgili hattı izole ettin.",
+      "retryFeedback": "Bu senaryoda önce ilgili yerel vanayı seç; ortak güvenlik hatları çözüm değildir."
+    },
+    "plumbing.starter.safe_valve/review-2": {
+      "moduleCode": "plumbing.starter.safe_valve",
+      "version": 2,
+      "kind": "selection",
+      "expected": {
+        "choice": "choice_0f62d44d"
+      },
+      "passFeedback": "Yerel vana doğru seçim: yalnız ilgili hattı izole ettin.",
+      "retryFeedback": "Bu senaryoda önce ilgili yerel vanayı seç; ortak güvenlik hatları çözüm değildir."
+    },
+    "plumbing.starter.diagnostic_order/review-1": {
+      "moduleCode": "plumbing.starter.diagnostic_order",
+      "version": 1,
+      "kind": "ordering",
+      "expected": {
+        "steps": [
+          "choice_de7a2f04",
+          "choice_32234c3d",
+          "choice_0f3008a5",
+          "choice_644baf07"
+        ]
+      },
+      "passFeedback": "Önce güvenlik, sonra gözlem ve kontrollü test; sonucu kaydettin.",
+      "retryFeedback": "Testten önce hattı izole et ve gözlem yap; kaydı en sona bırak."
+    },
+    "plumbing.starter.diagnostic_order/review-2": {
+      "moduleCode": "plumbing.starter.diagnostic_order",
+      "version": 2,
+      "kind": "ordering",
+      "expected": {
+        "steps": [
+          "choice_a1d64c1d",
+          "choice_ed80e216",
+          "choice_2c6b7e10",
+          "choice_24587b9e"
+        ]
+      },
+      "passFeedback": "Önce güvenlik, sonra gözlem ve kontrollü test; sonucu kaydettin.",
+      "retryFeedback": "Testten önce hattı izole et ve gözlem yap; kaydı en sona bırak."
+    },
+    "plumbing.starter.material_match/review-1": {
+      "moduleCode": "plumbing.starter.material_match",
+      "version": 1,
+      "kind": "matching",
+      "expected": {
+        "pairs": {
+          "prompt_087789d9": "choice_ded64379",
+          "prompt_bdcde3ad": "choice_d0c4fa5f",
+          "prompt_fe1532ee": "choice_7dac2074"
+        }
+      },
+      "passFeedback": "Conta, bağlantı ve filtre sorunlarını birbirinden ayırdın.",
+      "retryFeedback": "Her sorun aynı parçayla çözülmez; conta, bağlantı ve filtre kartlarını karşılaştır."
+    },
+    "plumbing.starter.material_match/review-2": {
+      "moduleCode": "plumbing.starter.material_match",
+      "version": 2,
+      "kind": "matching",
+      "expected": {
+        "pairs": {
+          "prompt_92eec01a": "choice_45d4b2f6",
+          "prompt_1ae1ba51": "choice_7debaf9d",
+          "prompt_36d90a76": "choice_d4ba99d7"
+        }
+      },
+      "passFeedback": "Conta, bağlantı ve filtre sorunlarını birbirinden ayırdın.",
+      "retryFeedback": "Her sorun aynı parçayla çözülmez; conta, bağlantı ve filtre kartlarını karşılaştır."
+    },
+    "business.starter.document_match/review-1": {
+      "moduleCode": "business.starter.document_match",
+      "version": 1,
+      "kind": "matching",
+      "expected": {
+        "pairs": {
+          "prompt_165cd749": "choice_4ff038ea",
+          "prompt_99f4630a": "choice_4fbc8607",
+          "prompt_e8dc63b4": "choice_9a4ad57e"
+        }
+      },
+      "passFeedback": "Tahsilat, satın alma ve teslim belgelerini doğru ayırdın.",
+      "retryFeedback": "İşlemin neyi kanıtladığını düşün; teslim belgesi tahsilatı göstermez."
+    },
+    "business.starter.document_match/review-2": {
+      "moduleCode": "business.starter.document_match",
+      "version": 2,
+      "kind": "matching",
+      "expected": {
+        "pairs": {
+          "prompt_65d03aaa": "choice_b1a8457a",
+          "prompt_41f33b72": "choice_ac74c3b4",
+          "prompt_de187094": "choice_fb7e30d5"
+        }
+      },
+      "passFeedback": "Tahsilat, satın alma ve teslim belgelerini doğru ayırdın.",
+      "retryFeedback": "İşlemin neyi kanıtladığını düşün; teslim belgesi tahsilatı göstermez."
+    },
+    "business.starter.request_plan/review-1": {
+      "moduleCode": "business.starter.request_plan",
+      "version": 1,
+      "kind": "ordering",
+      "expected": {
+        "steps": [
+          "choice_2e0de0e7",
+          "choice_3a78c969",
+          "choice_10944175",
+          "choice_6b96875a"
+        ]
+      },
+      "passFeedback": "Önce ihtiyacı doğruladın, sonra malzeme ve teklifleri değerlendirip planladın.",
+      "retryFeedback": "Teklif karşılaştırmadan önce ihtiyaç ve malzeme listesi net olmalı."
+    },
+    "business.starter.request_plan/review-2": {
+      "moduleCode": "business.starter.request_plan",
+      "version": 2,
+      "kind": "ordering",
+      "expected": {
+        "steps": [
+          "choice_90673955",
+          "choice_756f4118",
+          "choice_3aeb7536",
+          "choice_9b4fc977"
+        ]
+      },
+      "passFeedback": "Önce ihtiyacı doğruladın, sonra malzeme ve teklifleri değerlendirip planladın.",
+      "retryFeedback": "Teklif karşılaştırmadan önce ihtiyaç ve malzeme listesi net olmalı."
+    },
+    "business.starter.stock_choice/review-1": {
+      "moduleCode": "business.starter.stock_choice",
+      "version": 1,
+      "kind": "selection",
+      "expected": {
+        "choice": "choice_cce92766"
+      },
+      "passFeedback": "İki adet eksik: mevcut stoku dikkate aldın. Gerçek sipariş veya para hareketi oluşmadı.",
+      "retryFeedback": "Talebin tamamını yeniden almak yerine mevcut kullanılabilir stoku çıkar."
+    },
+    "business.starter.stock_choice/review-2": {
+      "moduleCode": "business.starter.stock_choice",
+      "version": 2,
+      "kind": "selection",
+      "expected": {
+        "choice": "choice_2e8f46c1"
+      },
+      "passFeedback": "İki adet eksik: mevcut stoku dikkate aldın. Gerçek sipariş veya para hareketi oluşmadı.",
+      "retryFeedback": "Talebin tamamını yeniden almak yerine mevcut kullanılabilir stoku çıkar."
+    },
+    "basic_teaching.starter.observable_goal/review-1": {
+      "moduleCode": "basic_teaching.starter.observable_goal",
+      "version": 1,
+      "kind": "selection",
+      "expected": {
+        "choice": "choice_ea9c21ec"
+      },
+      "passFeedback": "Seçim gözlenebilir; öğrencinin doğru vanayı ayırt ettiğini kontrol edebilirsin.",
+      "retryFeedback": "Genel bir his yerine öğrencinin yaparak göstereceği davranışı seç."
+    },
+    "basic_teaching.starter.observable_goal/review-2": {
+      "moduleCode": "basic_teaching.starter.observable_goal",
+      "version": 2,
+      "kind": "selection",
+      "expected": {
+        "choice": "choice_4fc82a20"
+      },
+      "passFeedback": "Seçim gözlenebilir; öğrencinin doğru vanayı ayırt ettiğini kontrol edebilirsin.",
+      "retryFeedback": "Genel bir his yerine öğrencinin yaparak göstereceği davranışı seç."
+    },
+    "basic_teaching.starter.practice_sequence/review-1": {
+      "moduleCode": "basic_teaching.starter.practice_sequence",
+      "version": 1,
+      "kind": "ordering",
+      "expected": {
+        "steps": [
+          "choice_db3f9134",
+          "choice_d7a87274",
+          "choice_15b2bd10",
+          "choice_a83bb390"
+        ]
+      },
+      "passFeedback": "Öğrenciyi örnekten kendi denemesine taşıyıp geri bildirim verdin.",
+      "retryFeedback": "Bağımsız denemeden önce örnek ve rehberli çalışma olmalı."
+    },
+    "basic_teaching.starter.practice_sequence/review-2": {
+      "moduleCode": "basic_teaching.starter.practice_sequence",
+      "version": 2,
+      "kind": "ordering",
+      "expected": {
+        "steps": [
+          "choice_c53d3626",
+          "choice_ce979255",
+          "choice_59fb507f",
+          "choice_2ac2e6db"
+        ]
+      },
+      "passFeedback": "Öğrenciyi örnekten kendi denemesine taşıyıp geri bildirim verdin.",
+      "retryFeedback": "Bağımsız denemeden önce örnek ve rehberli çalışma olmalı."
+    },
+    "basic_teaching.starter.feedback_match/review-1": {
+      "moduleCode": "basic_teaching.starter.feedback_match",
+      "version": 1,
+      "kind": "matching",
+      "expected": {
+        "pairs": {
+          "prompt_4711660d": "choice_b26b9cd1",
+          "prompt_181b0bca": "choice_bb203a25",
+          "prompt_73c77227": "choice_eb7cfc76"
+        }
+      },
+      "passFeedback": "Geri bildirimi kişiliğe değil gözlenen denemeye bağladın.",
+      "retryFeedback": "Eksik adım, yanlış gerekçe ve doğru deneme farklı geri bildirim ister."
+    },
+    "basic_teaching.starter.feedback_match/review-2": {
+      "moduleCode": "basic_teaching.starter.feedback_match",
+      "version": 2,
+      "kind": "matching",
+      "expected": {
+        "pairs": {
+          "prompt_1c462c49": "choice_5d4eb2d5",
+          "prompt_8e0f1142": "choice_1ee0c9b2",
+          "prompt_e39a24f2": "choice_085c32c7"
+        }
+      },
+      "passFeedback": "Geri bildirimi kişiliğe değil gözlenen denemeye bağladın.",
+      "retryFeedback": "Eksik adım, yanlış gerekçe ve doğru deneme farklı geri bildirim ister."
+    },
+    "advanced_teaching.starter.evidence_sequence/review-1": {
+      "moduleCode": "advanced_teaching.starter.evidence_sequence",
+      "version": 1,
+      "kind": "ordering",
+      "expected": {
+        "steps": [
+          "choice_1836080a",
+          "choice_ddec3cf5",
+          "choice_323a697f",
+          "choice_1d6cea56"
+        ]
+      },
+      "passFeedback": "Önce ölçüt, sonra çalışma kanıtı ve karşılaştırma; sonraki adımı buna göre seçtin. Bu bir öğretmenlik unvanı sağlamaz.",
+      "retryFeedback": "Kanıtı değerlendirmeden önce neye bakacağını belirle."
+    },
+    "advanced_teaching.starter.evidence_sequence/review-2": {
+      "moduleCode": "advanced_teaching.starter.evidence_sequence",
+      "version": 2,
+      "kind": "ordering",
+      "expected": {
+        "steps": [
+          "choice_a8c6a4ea",
+          "choice_9a0bcda8",
+          "choice_45a23355",
+          "choice_d0be699c"
+        ]
+      },
+      "passFeedback": "Önce ölçüt, sonra çalışma kanıtı ve karşılaştırma; sonraki adımı buna göre seçtin. Bu bir öğretmenlik unvanı sağlamaz.",
+      "retryFeedback": "Kanıtı değerlendirmeden önce neye bakacağını belirle."
+    },
+    "advanced_teaching.starter.adaptation_match/review-1": {
+      "moduleCode": "advanced_teaching.starter.adaptation_match",
+      "version": 1,
+      "kind": "matching",
+      "expected": {
+        "pairs": {
+          "prompt_d0515533": "choice_0175a9de",
+          "prompt_d7630bee": "choice_c0b37a45",
+          "prompt_06302403": "choice_46f300d1"
+        }
+      },
+      "passFeedback": "Zorluğu ve desteği gözlenen kanıta göre değiştirdin.",
+      "retryFeedback": "Daha zor görev her durumda çözüm değildir; eksik ön koşulda destek gerekir."
+    },
+    "advanced_teaching.starter.adaptation_match/review-2": {
+      "moduleCode": "advanced_teaching.starter.adaptation_match",
+      "version": 2,
+      "kind": "matching",
+      "expected": {
+        "pairs": {
+          "prompt_57ac473e": "choice_8dcf4b56",
+          "prompt_17e20d74": "choice_0e259a24",
+          "prompt_875f1c07": "choice_2d815115"
+        }
+      },
+      "passFeedback": "Zorluğu ve desteği gözlenen kanıta göre değiştirdin.",
+      "retryFeedback": "Daha zor görev her durumda çözüm değildir; eksik ön koşulda destek gerekir."
+    },
+    "advanced_teaching.starter.fair_criterion/review-1": {
+      "moduleCode": "advanced_teaching.starter.fair_criterion",
+      "version": 1,
+      "kind": "selection",
+      "expected": {
+        "choice": "choice_d26a4b78"
+      },
+      "passFeedback": "Aynı göreve aynı ölçütü uyguladın. Bu başlangıç çalışması profesörlük yeterliliği vermez.",
+      "retryFeedback": "Değerlendirmeyi öğrencinin ününe veya giriş sıklığına bağlama."
+    },
+    "advanced_teaching.starter.fair_criterion/review-2": {
+      "moduleCode": "advanced_teaching.starter.fair_criterion",
+      "version": 2,
+      "kind": "selection",
+      "expected": {
+        "choice": "choice_e19566f6"
+      },
+      "passFeedback": "Aynı göreve aynı ölçütü uyguladın. Bu başlangıç çalışması profesörlük yeterliliği vermez.",
+      "retryFeedback": "Değerlendirmeyi öğrencinin ününe veya giriş sıklığına bağlama."
+    }
+  }
+}
