@@ -52,3 +52,11 @@
 - `npm run test:xp` bütün DB regresyonlarına dahildir. Test DB adı bir ek kapatma tedbiridir, owner kontrolünün yerine geçmez. Gerçek oyuncu için sentetik kayıtçıyı kullanma.
 
 - Geç gelen üç başarı, XP vermeyen `xp_level_transitions` olayıyla son140 XP makbuzuna bağlanabilir; modül ödülünü tüketmez veya0 XP makbuzuna çevirmez. Aynı-XP seviye yazması yalnız bu doğrulanmış2→3 olayıyla mümkündür. `test:xp-level` regresyonu zorunludur;140 üstü XP açılmadan birleşik geçmiş uzlaşması ayrıca tasarlanmalıdır.
+
+## A2-2c ertelenen ödül ve birleşik geçmiş
+
+- A2-2b'deki140/2→3 sınırı tarihsel prototiptir. A2-2c, açıkça onaylanan260/440/700 banka tavanı ve3–6 başarı koşullarını yalnız kapalı disposable adaptörde genişletir; canlı aktivasyon veya gerçek worker açma.
+- Faaliyet hakkı `xp_activity_usage` ile başarı gününde, XP limiti makbuzun ödeme gününde tüketilir. Entitlement aynı claim'e sabit tam miktar/politikadır; ikinci XP bakiyesi, kısmi ödeme veya yeni claim oluşturma.
+- Eski makbuzlar ve140 geçişi salt okunur prefix'tir; yeni XP/başarı olayları `xp_progress_history` içinde sıralı uzlaşır. Geçmiş seviye alanlarını düzeltme/silme. NPC sabit kolu ve ilk oyuncu0/0 korunur.
+- Karışık politika sürümleri varsayılan kapalıdır. Eski unpaid starter import'u açık politika/provenance ister; eski practice haklarını sessizce yeniden yorumlama. İptalde geçmiş XP'yi sessizce düşürme.
+- `test:xp-deferred` zorunludur. XP paketleri aynı sabit disposable DB adını kullandığından sırayla çalıştır; canlıya yönlendirme veya hosted Auth kabulü diye raporlama.
