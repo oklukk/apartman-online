@@ -2,6 +2,8 @@
 
 Bu dilim, PR #25 sonrası `97057c0fa7fb706739ec6532a184cf1dc3e41e86` main tabanından gelir. A2-2/B+S araştırması tarihsel kayıttır; aşağıdaki **açık kullanıcı onayı** yalnız belirtilen sayıları kesinleştirir. Diğer simülasyon varsayımları oyun kuralı değildir.
 
+> PR #26 hedefli revizyon: [Seviye3 kilidinin yeniden üretimi ve XP’siz başarı geçişi](A2_2B_LEVEL3_REVIEW.md).15. eklemeli migration, geç gelen üç başarıyı değişmez olayla uzlaştırır; önceki14 dosya ve sayısal kurallar aynıdır.
+
 ## Onaylanan politika
 
 | Hedef seviye | Ek XP | Birikimli XP |
@@ -37,7 +39,7 @@ Bu dilim, PR #25 sonrası `97057c0fa7fb706739ec6532a184cf1dc3e41e86` main taban�
 
 Migration yalnız **onaylı sayısal politika ve disabled runtime** satırlarını ekler. Oyuncu, NPC, yetenek, içerik, tamamlanma, claim veya makbuz eklemez. Önceki13 migration değişmez. Frontend, maaş, aidat, seçim, kasa, sohbet, personel/MFA veya cron değiştirilmez.
 
-Yeni altı private tablo RLS açık ve **politikasız**; PUBLIC/anon/authenticated/service_role için bütün tablo/sequence erişimi ve fonksiyon EXECUTE kapalıdır. Fonksiyonlar SECURITY INVOKER, boş search_path ile çalışır; mutasyon yolunda ayrıca `current_user='postgres'` denetimi vardır. Personel rolü, AAL2, OP bakiyesi, kullanıcı metadata'sı veya GUC ödül yetkisi değildir.
+Politika diliminin altı private tablosu ve revizyondaki `xp_level_transitions` RLS açık ve **politikasız**; PUBLIC/anon/authenticated/service_role için bütün tablo/sequence erişimi ve fonksiyon EXECUTE kapalıdır. Fonksiyonlar SECURITY INVOKER, boş search_path ile çalışır; mutasyon yolunda ayrıca `current_user='postgres'` denetimi vardır. Personel rolü, AAL2, OP bakiyesi, kullanıcı metadata'sı veya GUC ödül yetkisi değildir.
 
 `xp_runtime.mode='disabled'` varsayılandır. Bu PR'da **gerçek yayın adaptörü bulunmaz**: yalnız `synthetic_disposable` türü vardır. Test adaptörü hem owner hem `disposable_only` modu hem sabit `apartman_a22b_xp` disposable DB adını ister. DB adı yetkilendirme yerine geçmez; owner/RLS/GRANT kontrollerine ek bir test güvenlik sınırıdır. Normal bir DB'de owner'ın yalnız runtime değerini değiştirmesi bile reddedilir; guard yanlışlıkla kaldırılmış olsa dahi ödül fonksiyonu DB sınırını yeniden denetler.
 
@@ -55,6 +57,7 @@ A2-2a `learning_evidence_drafts` olduğu gibi draft-only kalır. Cevap anahtarla
 |`xp_verified_completions`|Mevcut claim'e PK/FK ile bağlı, immutable sentetik doğrulama çocuğu|
 |`xp_completion_revocations`|Başarı kaydını silmeden geçersiz kılan immutable kayıt|
 |`xp_award_receipts`|Claim başına tek immutable ödül ve hak/limit tüketimi olgusu|
+|`xp_level_transitions`|Geç gelen üç başarı için XP vermeyen, son140 XP makbuzuna bağlı2→3 olayı|
 
 **Tek kaynak defteri `xp_source_claims`, tek kanonik seviye/XP `actor_skills`.** Tamamlanma ve makbuz tabloları claim'in çocuklarıdır; ikinci kaynak kimliği defteri veya ikinci güncel XP bakiyesi değildir. Günlük/haftalık tüketim, makbuzların kazanım dönemine göre SUM/COUNT'udur; ayrı ve sapabilen mutable sayaç tutulmaz.
 
@@ -77,7 +80,7 @@ Eski `starter_learning` taslak claim'leri ve genel UNAPPLIED rezervasyonlar yeni
 
 Makbuz claim PK'sı, doğrulama referansı UNIQUE, `(actor_id,skill_code,previous_xp)` UNIQUE ve zincirde LAG kontrolleri aynı XP'nin iki kez yazılmasını engeller. Makbuz, hak tüketimi ve kanonik değişiklik aynı transaction'dadır. Hata/rollback; yeni claim, tamamlanma ve ödül aynı transaction'da başlatılmışsa hepsini geri alır. Daha önce kaydedilmiş doğrulanmış bir claim'e ödül reddedilirse o rezervasyon korunur, makbuz ve hak tüketimi oluşmaz.
 
-`a1_assert_actor` oyuncu kolu artık kanonik her değerin makbuzların toplamına, son değerine ve önce/sonra zincirine tam eşit olmasını ister. Makbuzsuz oyuncu **0/0** kalır. `a1_fixed_row_guard` yalnız owner, aynı oyuncu/alan, pozitif artış ve aynı immutable makbuzla uzlaştırma durumunda güncelleme kabul eder; serbest UPDATE kapısı açmaz. Yeni INSERT guard oyuncunun ilk yeteneğini0/0 zorlar. NPC kolu önceki fonksiyondan byte bazında korunur; XP0 ve sabit rol seviyeleri devam eder. Kimlik/plan revision davranışı korunur. `ensure_player_actor` değiştirilmez; mevcut ilerlemeyi doğrular ve aynı aktörü döndürür, sıfırlamaz.
+`a1_assert_actor` oyuncu kolu artık kanonik her değerin makbuzların toplamına, son XP değerine ve önce/sonra zincirine tam eşit olmasını ister. Seviye, son makbuzdan veya ona bağlı doğrulanmış başarı geçişinden gelir; geçiş eski makbuzu yeniden yazmaz. Makbuzsuz oyuncu **0/0** kalır. `a1_fixed_row_guard` yalnız owner, aynı oyuncu/alan, pozitif artış ve aynı immutable makbuzla uzlaştırma durumunda güncelleme kabul eder; revizyon ayrıca aynı140 XP’de2→3 için üç başarıya ve immutable geçişe bağlı yolu kabul eder. Serbest UPDATE kapısı açmaz. Yeni INSERT guard oyuncunun ilk yeteneğini0/0 zorlar. NPC kolu önceki fonksiyondan byte bazında korunur; XP0 ve sabit rol seviyeleri devam eder. Kimlik/plan revision davranışı korunur. `ensure_player_actor` değiştirilmez; mevcut ilerlemeyi doğrular ve aynı aktörü döndürür, sıfırlamaz.
 
 Bağımsız tutarlılık testleri, yalnız disposable transaction'da guard devre dışı bırakılarak enjekte edilmiş hatalı oyuncu ve NPC değerlerinin `a1_assert_actor` tarafından yine reddedildiğini de gösterir. Bu fault injection kodu migration'da yoktur.
 
@@ -123,6 +126,7 @@ npm run test:a2
 npm run test:a2-npc
 npm run test:learning
 npm run test:xp
+npm run test:xp-level
 python3 -m unittest discover -s analysis/xp-balance -p 'test_*.py' -v
 npm run test:db
 ```
@@ -131,9 +135,9 @@ npm run test:db
 
 28 PostgreSQL kontrol grubu: tüm sayılar, boş/kapalı varsayılanlar, eski13 migration sonrası veri/hash ve şema koruması, commit/rollback,0–3 başarı,140 XP ile eksik başarı,110/70 tam sınır ve paralel yarışlar,2/7/güne açılan haklar, yönlendirme tekilliği, kaynak aktarımı/iptali, gece yarısı/hafta/gecikmiş kilit, sürüm değişimi/kapatma, duplicate oturum, hata sonrası tam rollback, ban/mute, hesap/üyelik, doğrudan XP/NPC yazmaları, eski aktör tekrar oluşturma ve koruma tutarlılığı.
 
-Kaynak testleri, bu dilimin istemciye aktarılmadığını, aktif içerik seed'i olmadığını ve NPC doğrulama kolunun aynılığını da korur. Tarihsel `test:learning` hâlâ ilk13 migration'da durur; yalnız toplam dosya sayısı kontrolü `>=13` oldu. Yeni test bütün14 migration'ı ve dönüşümü uygular. CI database job'una yalnız `test:xp` eklendi; Pages yayın koşulları değişmedi.
+Kaynak testleri, bu dilimin istemciye aktarılmadığını, aktif içerik seed'i olmadığını ve NPC doğrulama kolunun aynılığını da korur. Tarihsel `test:learning` hâlâ ilk13 migration'da durur; yalnız toplam dosya sayısı kontrolü `>=13` oldu. Yeni test ilk14 migration'ı ve populated14→15 yükseltmesini sınar; `test:xp-level`15 migration üzerinde aynı28 kontrolü ve11 ek senaryoyu uygular. CI database job'una `test:xp` ve revizyon için `test:xp-level` eklendi; Pages yayın koşulları değişmedi.
 
-Yerel sonuç: **90/90 kaynak testi** (önceki87 korunur), statik UI ve build başarılı; yeni28 kontrol dahil **11 PostgreSQL paketi başarılı**. Önceki70 Python araştırma testi de geçti. Mevcut frontend derleme asset hash'leri aynı kaldı. `test:db`, `work/local-status.json` bulunmadığı için başlatılamadı. Güncel commit'in Actions sonucu PR açıklamasında ayrıca kaydedilir.
+Yerel sonuç: **92/92 kaynak testi** (önceki90 korunur), statik UI ve build başarılı; önceki28 XP grubu ve yeni seviye3 kontrolleri dahil **12 PostgreSQL paketi başarılı**. Önceki70 Python araştırma testi de geçti. Mevcut frontend derleme asset hash'leri aynı kaldı. `test:db`, `work/local-status.json` bulunmadığı için başlatılamadı. Güncel commit'in Actions sonucu PR açıklamasında ayrıca kaydedilir.
 
 **Kabul sınırı:** PostgreSQL'de Auth/JWT/MFA ve cron kayıtçısı stub'dır. Gerçek Auth HTTP oturumu, MFA töreni, Realtime, gerçek cron çalışma ve tarayıcı öğrenme deneyimi bu paketin kanıtı değildir. `test:db` tam disposable Supabase yapılandırması yoksa engelli olarak raporlanır; canlıya yönlendirilmez. UI testi statik React'tir; bu PR'da frontend değişmedi.
 

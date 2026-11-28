@@ -44,6 +44,7 @@ jobs:
       - run: npm run test:a2-npc
       - run: npm run test:learning
       - run: npm run test:xp
+      - run: npm run test:xp-level
   build:
     runs-on: ubuntu-latest
     steps:

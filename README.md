@@ -88,3 +88,5 @@ Dört yetenek için12 Türkçe modül taslağı, bağımsız TS/SQL yanıt doğr
 
 A2-2b: [Onaylı XP politikası ve kapalı ilerleme altyapısı](docs/game-systems-stage1/A2_2B_APPROVED_XP.md).
 `npm run test:xp` yalnız disposable PostgreSQL'de sentetik kanıtlarla çalışır. Üretim runtime'ı kapalıdır; gerçek XP/eğitim aktivasyonu, içerik ve oyuncu seed'i yapılmaz.
+
+PR #26 seviye3 revizyonu: [Geç gelen başarıların XP'siz ve denetlenebilir uzlaşması](docs/game-systems-stage1/A2_2B_LEVEL3_REVIEW.md). `npm run test:xp-level` yeni senaryoları disposable DB'de sınar; canlı aktivasyon hâlâ kapalıdır.

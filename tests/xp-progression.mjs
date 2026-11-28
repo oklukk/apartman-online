@@ -53,7 +53,7 @@ try{
  -- Registry stub only; no real scheduler daemon or worker.
  create schema cron;create table cron.job(id bigint generated always as identity,jobname text unique,schedule text,command text);
  create function cron.schedule(n text,s text,c text)returns bigint language sql as $$insert into cron.job(jobname,schedule,command)values(n,s,c)returning id$$;`);
- const files=(await readdir('supabase/migrations')).filter(f=>f.endsWith('.sql')).sort();assert.equal(files.length,14);
+ const files=(await readdir('supabase/migrations')).filter(f=>f.endsWith('.sql')).sort();assert.ok(files.length>=14);
 assert.match(files[12],/_a22a_passive_learning_foundation\.sql$/);
  for(const f of files.slice(0,12)){await db.query('begin');await db.query((await readFile('supabase/migrations/'+f,'utf8')).replace(/create extension if not exists pg_cron with schema pg_catalog;/g,''));await db.query('commit');}
  const [a,b,actorless,outsider,staff]=[uuid(),uuid(),uuid(),uuid(),uuid()];
@@ -89,7 +89,10 @@ assert.match(files[12],/_a22a_passive_learning_foundation\.sql$/);
  const oldExactClaim=await scalar("select private.reserve_xp_source('verified_learning',$1,$2,'business','verified completion:business.book.24')",[oldExactSource,actorB]);
  const tables=(await db.query("select schemaname,tablename from pg_tables where schemaname in('public','private','auth','cron')order by 1,2")).rows;
  const before=await hashes(tables),schemaBefore=await oldSchema();
- const migration=await readFile('supabase/migrations/'+files[13],'utf8');
+ let migration=await readFile('supabase/migrations/'+files[13],'utf8');
+ const levelRevision=process.argv.includes('--level-transitions');
+ const levelMigration=files.find(f=>f.endsWith('_a22b_level_achievement_transitions.sql'));
+ if(levelRevision&&levelMigration)migration+='\n'+await readFile('supabase/migrations/'+levelMigration,'utf8');
  assert.match(files[13],/_a22b_approved_xp_progression\.sql$/);
  await check('migration rollback and commit preserve ALL legacy rows, claims, NPCs, old ACL/RLS, cron and public API',async()=>{
   await db.query('begin');await db.query(migration);await db.query('rollback');
@@ -257,12 +260,12 @@ assert.match(files[12],/_a22a_passive_learning_foundation\.sql$/);
   assert.deepEqual(await state(actor,'business'),{level:1,xp:'36'});
  });
  const waitOn=async(pid)=>{for(let i=0;i<100;i++){if(await scalar("select wait_event_type='Lock'from pg_stat_activity where pid=$1",[pid]))return;await new Promise(r=>setTimeout(r,20));}assert.fail('worker did not wait on serialization lock');};
- async function raceBeforeAward(claim,mutate,expected){
+ async function raceBeforeAward(claim,mutate,expected,operation=award){
   const locker=new pg.Client({connectionString:url.href}),worker=new pg.Client({connectionString:url.href});await locker.connect();await worker.connect();let pending;
   try{
    await locker.query('begin');await mutate(locker);
    const pid=await scalar('select pg_backend_pid()',[],worker);
-   pending=award(claim,worker).then(r=>({ok:true,result:r}),e=>({ok:false,code:e.code}));
+   pending=operation(claim,worker).then(r=>({ok:true,result:r}),e=>({ok:false,code:e.code}));
    await waitOn(pid);await locker.query('commit');const result=await pending;
    if(expected===true){assert.equal(result.ok,true);return result.result;}else assert.deepEqual(result,{ok:false,code:expected});
   }finally{await locker.query('rollback');if(pending)await pending;await locker.end();await worker.end();}
@@ -373,6 +376,9 @@ assert.match(files[12],/_a22a_passive_learning_foundation\.sql$/);
   const draft=(await db.query('select * from private.learning_evidence_drafts where claim_id=$1',[draftClaim])).rows[0];assert.equal(draft.status,'draft_pass');
   assert.equal(await scalar('select count(*)::int from private.xp_award_receipts where claim_id=$1',[draftClaim]),0);
  });
+ const revisionContext={db,check,isolated,clock,day,earn,completion,award,state,extra,modules,rejects,scalar,tx,as,bot,actorless,raceBeforeAward,hashes,oldSchema};
+ if(levelRevision){const{runLevelTransitionCases}=await import('./xp-level-transitions.mjs');await runLevelTransitionCases(revisionContext);}
+ else{assert.ok(levelMigration);const{runLevelUpgradeCase}=await import('./xp-level-transitions.mjs');await runLevelUpgradeCase(revisionContext,await readFile('supabase/migrations/'+levelMigration,'utf8'));}
  await db.query("create or replace function private.xp_server_now()returns timestamptz language sql volatile security invoker set search_path=''as $$select clock_timestamp()$$");
  console.log(`${count} A2-2b XP PostgreSQL groups passed. Synthetic disposable adapter only; production disabled; real Auth/MFA/Realtime not tested.`);
 }finally{await db.end();await admin.query('drop database apartman_a22b_xp with(force)');await admin.end();}
