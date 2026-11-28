@@ -60,3 +60,9 @@
 - Eski makbuzlar ve140 geçişi salt okunur prefix'tir; yeni XP/başarı olayları `xp_progress_history` içinde sıralı uzlaşır. Geçmiş seviye alanlarını düzeltme/silme. NPC sabit kolu ve ilk oyuncu0/0 korunur.
 - Karışık politika sürümleri varsayılan kapalıdır. Eski unpaid starter import'u açık politika/provenance ister; eski practice haklarını sessizce yeniden yorumlama. İptalde geçmiş XP'yi sessizce düşürme.
 - `test:xp-deferred` zorunludur. XP paketleri aynı sabit disposable DB adını kullandığından sırayla çalıştır; canlıya yönlendirme veya hosted Auth kabulü diye raporlama.
+
+## A2-2d/1 yalıtılmış içerik önizlemesi
+
+- Öğrenme bileşenlerinin üretim girişi/taşıyıcısı yoktur. `preview-pass`, bellek içi deneme veya örnek ilerleme gerçek tamamlanma/XP yetkisi sayılmaz. d/2 güvenlik ve d/3 tam yol ayrı incelemelerdir.
+- Demo cevap fixture'ını src/public'e taşıma, tarayıcıya bundle etme veya gerçek gizli değerlendirme anahtarı diye sunma. Soru/varyant değişikliği kararlı mantıksal modül kodunu yenilemez.
+- `test:learning-ui` ve gerçek Chromium `test:learning-browser` localhost yalıtılmış giriş içindir; uzak Supabase'e bağlama. Gerçek API/kimlik/güvenlik/XP kodunu veya eski migration'ları bu UI dilimi için değiştirme.

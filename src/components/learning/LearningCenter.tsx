@@ -1,0 +1,31 @@
+import {useEffect,useRef,useState} from 'react';
+import {learningModules} from '../../learning/catalog';
+import {canOpen,skillNames,type ProgressView,type ReviewPort,type SkillCode} from '../../learning/model';
+import {LearningExercise} from './LearningExercise';
+import '../../styles/learning-preview.css';
+export function LearningCenter({progress,port,skill,moduleCode,onSkill,onModule}:{progress:ProgressView;port:ReviewPort;skill:SkillCode;moduleCode?:string;onSkill:(skill:SkillCode)=>void;onModule:(code?:string)=>void}){
+ const [localCompleted,setCompleted]=useState<ReadonlySet<string>>(new Set()),[variant,setVariant]=useState(0);
+ const completed=new Set([...localCompleted,...progress.skills.flatMap(s=>s.completedModules)]);
+ const pathHeading=useRef<HTMLHeadingElement>(null),previousModule=useRef(moduleCode);
+ useEffect(()=>{if(previousModule.current&&!moduleCode){pathHeading.current?.focus({preventScroll:true});pathHeading.current?.scrollIntoView({block:'start'});}previousModule.current=moduleCode;},[moduleCode]);
+ const path=learningModules.filter(m=>m.skill===skill),view=progress.skills.find(s=>s.skill===skill)!;
+ const current=path.find(m=>m.code===moduleCode),open=current&&canOpen(current,completed);
+ const selectModule=(code?:string)=>{setVariant(0);onModule(code);};
+ return <div className="learning-center">
+  <section className="learning-intro"><div><div className="eyebrow">KÜÇÜK ADIMLAR, ORTAK YAŞAM</div><h1>Yetenekler</h1><p>Apartmandaki küçük sorunları anlamayı, planlamayı ve birlikte çözmeyi dene.</p>{!moduleCode&&<button type="button" onClick={()=>selectModule(path.find(m=>!completed.has(m.code)&&canOpen(m,completed))?.code||path[0].code)}>Bir senaryoyla başla</button>}</div><img src={import.meta.env.BASE_URL+'art/v2/empty-mail.svg'} width="112" height="112" alt=""/></section>
+  <aside className="learning-preview-notice" role="note"><strong>Yalıtılmış içerik önizlemesi</strong><p>Gerçek başarı veya XP yazılmaz. Denemeler yalnız bu sayfa açıkken tutulur; yenilemede silinir. İlerleme ve ödüller örnek veridir.</p></aside>
+  <nav className="learning-skills" aria-label="Yetenek seçimi">{(Object.keys(skillNames) as SkillCode[]).map(k=><button type="button" key={k} aria-pressed={skill===k} onClick={()=>{setVariant(0);onSkill(k);}}><span>{skillNames[k]}</span><small>Örnek seviye {progress.skills.find(s=>s.skill===k)?.level}</small></button>)}</nav>
+  <div className="learning-layout"><div className="learning-main">
+  {current ? open ? <>
+   <LearningExercise key={current.code+variant} moduleCode={current.code} lesson={current.variants[variant]} port={port} onPass={()=>setCompleted(old=>new Set([...old,current.code]))} onBack={()=>selectModule()}/>
+   <div className="learning-variant"><button className="secondary" type="button" onClick={()=>setVariant((variant+1)%current.variants.length)}>Başka örneği dene</button><p>Aynı modülün başka senaryosu. İkinci bir başarı veya ödül hakkı oluşturmaz; bu prototipte hiçbiri gerçek hak değildir.</p></div>
+  </> : <article className="card"><h2>Önceki modülden başla</h2><p>Bu denemeyi açmak için aynı yetenekteki önceki modülü tamamla.</p><button type="button" onClick={()=>selectModule()}>Öğrenme yoluna dön</button></article> : <section className="card learning-path"><div className="eyebrow">{skillNames[skill]}</div><h2 ref={pathHeading} tabIndex={-1}>Başlangıç öğrenme yolu</h2><p>Her senaryoda bir karar ver, bir sıra kur veya bulguları eşleştir. Önceki modülün denemesi tamamlanınca sıradaki açılır.</p><ol>{path.map(m=>{
+   const done=completed.has(m.code),unlocked=canOpen(m,completed);
+   return <li key={m.code}><span className="learning-order" aria-hidden="true">{m.ordinal}</span><div><span className={'state-pill'+(done?' learning-done':'')}>{done?(view.completedModules.includes(m.code)?'Örnek başarı kaydı':'Denemesi tamam'):unlocked?'Denemeye açık':'Önceki modül bekleniyor'}</span><h3>{m.title}</h3><p>{m.goal}</p><small>32 XP · Onaylı ödül değeri, önizlemede verilmez.</small><button type="button" disabled={!unlocked} className={done?'secondary':''} onClick={()=>selectModule(m.code)}>{done?'Yeniden incele':'Senaryoyu aç'}</button></div></li>;
+  })}</ol><p className="subtle">Kitap ve başlangıç uygulamaları sonraki dilimde bağlanacak. Bu üç modülün denemesi gerçek seviye 3 yolu veya öğretmenlik yeterliliği sayılmaz.</p></section>}
+  </div><aside className="learning-summary" aria-label="Örnek ilerleme bilgileri"><section className="card"><div className="eyebrow">ÖRNEK İLERLEME</div><h2>{skillNames[skill]}</h2><dl className="learning-stats"><div><dt>Seviye</dt><dd>{view.level} /10</dd></div><div><dt>Birikimli XP</dt><dd>{view.xp}</dd></div></dl><label className="learning-progress">Sonraki eşik: {view.nextXp} XP<progress max={view.nextXp} value={Math.min(view.xp,view.nextXp)} /></label><p><strong>Örnek başlangıç başarısı:</strong> {view.starterCount}/3</p><h3>Eksik koşullar</h3><ul>{view.missing.map(x=><li key={x}>{x}</li>)}</ul><p className="subtle">XP tek başına başarı koşullarını atlatmaz. Buradaki örnek ilerleme, deneme yanıtlarınla değişmez.</p></section>
+   <section className="card"><h2>Günün sınırları</h2><dl className="learning-limits"><div><dt>Genel XP ödemesi</dt><dd>{progress.generalXp}/110</dd></div><div><dt>Bu yeteneğin XP ödemesi</dt><dd>{view.dailyXp}/70</dd></div><div><dt>Başarılı uygulama · bugün</dt><dd>{view.practicesToday}/2</dd></div><div><dt>Bu hafta kullanılan hak</dt><dd>{view.practicesWeek}/{view.unlockedWeek} açık · en çok 7</dd></div></dl><p className="subtle">Türkiye günü ve haftası esas alınır. Uygulama hakkı başarı gününde, XP limiti ödeme gününde tüketilir. Bu değerler örnektir.</p></section>
+   <section className="card learning-rewards"><h2>Başarı ve ödül ayrı</h2>{progress.rewards.length?progress.rewards.map((r,i)=><div key={i}><h3>{r.title}</h3><span className="state-pill">Örnek faaliyet tamamlandı</span><dl><div><dt>Hak edilen</dt><dd>{r.earned} XP</dd></div><div><dt>Ödenen</dt><dd>{r.paid} XP</dd></div><div><dt>Bekleyen</dt><dd>{r.pending} XP</dd></div></dl><p>{r.reason}</p></div>):<p>Bu örnek durumda ödül kaydı yok. Bir faaliyetin tamamlanması, XP'nin o anda ödendiği anlamına gelmez.</p>}</section>
+  </aside></div>
+ </div>;
+}
