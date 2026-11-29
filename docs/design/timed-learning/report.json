@@ -1,0 +1,332 @@
+{
+  "environment": "Chromium / disposable PostgreSQL; synthetic preview identity; real Auth tested separately",
+  "checks": [
+    "real purchase/read controls, one active, reload preserves SQL activity, no second start",
+    "320/390/768/1440 light/dark no horizontal overflow; active timer readable",
+    "offline return settles8/2/1 XP, exactly3 reads and3 persisted journal entries, replay adds none",
+    "neighbor sees public diary only; journal random wording stays persisted; profile/read navigation works",
+    "keyboard skip link; reconnect preserves XP/book/journal; no production entry or Auth claim"
+  ],
+  "screenshots": {
+    "active-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1603,
+        "non_dominant_fraction": 0.4809
+      },
+      "regions": {
+        "content": {
+          "colors": 540,
+          "non_dominant_fraction": 0.1136
+        }
+      }
+    },
+    "active-1440-light": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 1960,
+        "non_dominant_fraction": 0.6143
+      },
+      "regions": {
+        "content": {
+          "colors": 549,
+          "non_dominant_fraction": 0.0566
+        }
+      }
+    },
+    "active-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1643,
+        "non_dominant_fraction": 0.4809
+      },
+      "regions": {
+        "content": {
+          "colors": 546,
+          "non_dominant_fraction": 0.1136
+        }
+      }
+    },
+    "active-1440-dark": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 2106,
+        "non_dominant_fraction": 0.6143
+      },
+      "regions": {
+        "content": {
+          "colors": 555,
+          "non_dominant_fraction": 0.0566
+        }
+      }
+    },
+    "skills-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1723,
+        "non_dominant_fraction": 0.453
+      },
+      "regions": {
+        "content": {
+          "colors": 478,
+          "non_dominant_fraction": 0.1132
+        }
+      }
+    },
+    "library-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1422,
+        "non_dominant_fraction": 0.4709
+      },
+      "regions": {
+        "content": {
+          "colors": 852,
+          "non_dominant_fraction": 0.2282
+        }
+      }
+    },
+    "journal-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1570,
+        "non_dominant_fraction": 0.5502
+      },
+      "regions": {
+        "content": {
+          "colors": 442,
+          "non_dominant_fraction": 0.115
+        }
+      }
+    },
+    "skills-1440-light": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 1875,
+        "non_dominant_fraction": 0.5479
+      },
+      "regions": {
+        "content": {
+          "colors": 458,
+          "non_dominant_fraction": 0.0726
+        }
+      }
+    },
+    "library-1440-light": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 2246,
+        "non_dominant_fraction": 0.4942
+      },
+      "regions": {
+        "content": {
+          "colors": 906,
+          "non_dominant_fraction": 0.1937
+        }
+      }
+    },
+    "journal-1440-light": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 2337,
+        "non_dominant_fraction": 0.4605
+      },
+      "regions": {
+        "content": {
+          "colors": 433,
+          "non_dominant_fraction": 0.0606
+        }
+      }
+    },
+    "skills-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1804,
+        "non_dominant_fraction": 0.453
+      },
+      "regions": {
+        "content": {
+          "colors": 485,
+          "non_dominant_fraction": 0.1132
+        }
+      }
+    },
+    "library-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1564,
+        "non_dominant_fraction": 0.4708
+      },
+      "regions": {
+        "content": {
+          "colors": 882,
+          "non_dominant_fraction": 0.2316
+        }
+      }
+    },
+    "journal-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1593,
+        "non_dominant_fraction": 0.5501
+      },
+      "regions": {
+        "content": {
+          "colors": 459,
+          "non_dominant_fraction": 0.1149
+        }
+      }
+    },
+    "skills-1440-dark": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 1994,
+        "non_dominant_fraction": 0.5479
+      },
+      "regions": {
+        "content": {
+          "colors": 455,
+          "non_dominant_fraction": 0.0726
+        }
+      }
+    },
+    "library-1440-dark": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 2447,
+        "non_dominant_fraction": 0.4942
+      },
+      "regions": {
+        "content": {
+          "colors": 919,
+          "non_dominant_fraction": 0.1951
+        }
+      }
+    },
+    "journal-1440-dark": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 2432,
+        "non_dominant_fraction": 0.4605
+      },
+      "regions": {
+        "content": {
+          "colors": 447,
+          "non_dominant_fraction": 0.0605
+        }
+      }
+    },
+    "neighbor-journal-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1551,
+        "non_dominant_fraction": 0.5393
+      },
+      "regions": {
+        "content": {
+          "colors": 433,
+          "non_dominant_fraction": 0.115
+        }
+      }
+    },
+    "neighbor-journal-1440-light": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 1826,
+        "non_dominant_fraction": 0.5996
+      },
+      "regions": {
+        "content": {
+          "colors": 433,
+          "non_dominant_fraction": 0.0606
+        }
+      }
+    },
+    "neighbor-journal-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1616,
+        "non_dominant_fraction": 0.398
+      },
+      "regions": {
+        "content": {
+          "colors": 449,
+          "non_dominant_fraction": 0.1149
+        }
+      }
+    },
+    "neighbor-journal-1440-dark": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "viewport": {
+        "colors": 1924,
+        "non_dominant_fraction": 0.5995
+      },
+      "regions": {
+        "content": {
+          "colors": 447,
+          "non_dominant_fraction": 0.0605
+        }
+      }
+    }
+  }
+}

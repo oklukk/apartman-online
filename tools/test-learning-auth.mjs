@@ -4,6 +4,7 @@ import {execFile as runFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {randomBytes,createHmac} from 'node:crypto';
 import pg from 'pg';
+import {runTimedAuthAcceptance} from '../tests/timed-learning-auth.mjs';
 import {runAuthAcceptance} from '../tests/trusted-learning-auth.mjs';
 const file=promisify(runFile),created=[];let network=false,admin,db;
 const names={network:'apartman-a22d2-test',pg:'apartman-a22d2-auth-pg',auth:'apartman-a22d2-auth'};
@@ -33,7 +34,9 @@ try{
   '-e','GOTRUE_DB_NAMESPACE=auth','-e','GOTRUE_JWT_SECRET='+secret,'-e','GOTRUE_JWT_ISSUER='+issuer,'-e','GOTRUE_JWT_EXP=3600','-e','GOTRUE_JWT_DEFAULT_GROUP=authenticated','-e','GOTRUE_JWT_AUD=authenticated','-e','GOTRUE_JWT_ADMIN_ROLES=service_role','-e','GOTRUE_EXTERNAL_EMAIL_ENABLED=true','-e','GOTRUE_MAILER_AUTOCONFIRM=true','-e','GOTRUE_LOG_LEVEL=error',authImage]);created.push(names.auth);await docker(['start',names.auth]);
  await until(async()=>(await fetch(issuer+'/health',{signal:AbortSignal.timeout(1000)})).ok,'Supabase Auth');
  console.log('Disposable GoTrue ready; ephemeral credentials are not logged. No hosted traffic.');
- await runAuthAcceptance({db,issuer,serviceKey,anonKey,sign:payload=>sign(payload,secret)});
+ const config={db,issuer,serviceKey,anonKey,sign:payload=>sign(payload,secret)};
+ await runAuthAcceptance(config);
+ if(process.argv.includes('--timed'))await runTimedAuthAcceptance(config);
 }finally{
  await db?.end().catch(()=>{});
  await admin?.end().catch(()=>{});
