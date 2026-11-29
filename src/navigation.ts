@@ -15,7 +15,7 @@ export type Route = { page: Page; section?: string; target?: string; userId?: st
 export const sections: Partial<Record<Page, readonly { key: string; label: string }[]>> = {
   staff: [{key:'genel',label:'Genel Bakış'},{key:'oyuncular',label:'Oyuncular ve Denetim'},{key:'ekonomi',label:'Ekonomi'},{key:'secimler',label:'Seçimler ve Yönetim'},{key:'roller',label:'Roller ve Yetkiler'},{key:'gecmis',label:'İşlem Geçmişi ve Telafi'}],
   settings: [{key:'gorunum',label:'Görünüm'},{key:'gizlilik',label:'Gizlilik'}],
-  home: [{ key: 'daire', label: 'Daire' }, { key: 'isler', label: 'İşler' }, { key: 'cuzdan', label: 'Cüzdan' }],
+  home: [{ key: 'daire', label: 'Daire' }, { key: 'isler', label: 'İşler' }, { key: 'cuzdan', label: 'Cüzdan' }, { key: 'yetenekler', label: 'Yetenekler' }, { key: 'kutuphane', label: 'Kitapçı / Kütüphane' }],
   building: [{ key: 'kesfet', label: 'Binayı Keşfet' }, { key: 'kararlar', label: 'Kararlar' }, { key: 'kasa-pano', label: 'Kasa ve Pano' }, { key: 'yonetici', label: 'Yönetici Masası' }],
   neighbors: [{ key: 'sakinler', label: 'Sakinler' }, { key: 'sohbet', label: 'Sohbet' }],
 };
