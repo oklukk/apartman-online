@@ -77,13 +77,13 @@ end$$;
 
 -- Invoker-only public facades follow the repository's existing security rule.
 create or replace function public.timed_v1_snapshot(target_profile uuid default null)
-returns jsonb language sql volatile security invoker set search_path='' as $
+returns jsonb language sql volatile security invoker set search_path='' as $$
  select private.timed_v1_snapshot(target_profile)
-$;
+$$;
 create or replace function public.timed_v1_command(operation text,request_id uuid,activity_kind text default null)
-returns jsonb language sql volatile security invoker set search_path='' as $
+returns jsonb language sql volatile security invoker set search_path='' as $$
  select private.timed_v1_command(operation,request_id,activity_kind)
-$;
+$$;
 
 revoke all on function private.timed_v1_snapshot(uuid),private.timed_v1_command(text,uuid,text)
  from public,anon,authenticated,service_role;
