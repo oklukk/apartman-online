@@ -51,7 +51,7 @@ export function LiveTimedScreen({section}:{section:'skills'|'library'}){
   <header className="timed-heading">
    <span className="eyebrow">Dairem</span>
    <h2>{section==='skills'?'Yetenekler':'Kitapçı / Kütüphane'}</h2>
-   <p>İlk öğrenme alanı: Tesisatçılık</p>
+   <p>{section==='skills'?'Öğrendikçe yeteneklerin burada görünür.':'Kitap satın al ve okumaya başla.'}</p>
   </header>
   {error&&<p role="alert">{error} <button type="button" className="secondary" onClick={()=>{void refresh();}}>Durumu yeniden kontrol et</button></p>}
   {message&&<p role="status">{message}</p>}
