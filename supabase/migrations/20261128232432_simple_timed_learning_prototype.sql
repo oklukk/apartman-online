@@ -466,24 +466,61 @@ create function private.timed_choose(options text[])returns text language sql vo
  select options[1+floor(random()*cardinality(options))::integer]
 $$;
 create function private.timed_journal_guard()returns trigger language plpgsql security invoker set search_path=''as $$
-declare a private.timed_activities;r private.xp_award_receipts;name text;parts text[];n integer;
+declare a private.timed_activities;r private.xp_award_receipts;parts text[];n integer;
 begin
  perform private.a2_owner_check();perform private.timed_gate();
  select * into strict a from private.timed_activities where id=new.activity_id;
  select * into strict r from private.xp_award_receipts where claim_id=new.claim_id and verification_ref=a.id and policy_id='timed_learning_v1';
- select p.username into strict name from private.actors x join public.profiles p on p.id=x.profile_id where x.id=a.actor_id;
  new.actor_id:=a.actor_id;new.kind:=a.kind;new.occurred_at:=r.earned_at;
- if a.kind='book'then parts:=array[private.timed_choose(array[name||', Tesisatçılığa Giriş kitabında '||a.book_step||'/3 aşamasını tamamladı.',name||', dairesinde kitap okuyarak tesisat bilgisini geliştirdi ('||a.book_step||'/3).',name||', kütüphanesindeki tesisat kitabına vakit ayırdı ve '||a.book_step||'/3 aşamasını bitirdi.'])];
- elsif a.kind='private_lesson'then parts:=array[private.timed_choose(array[name||', özel eğitmenden tesisat dersi aldı.',name||', bire bir dersle tesisat bilgisini pekiştirdi.',name||', özel eğitmenle tesisat üzerine çalıştı.'])];
- elsif a.kind='university'then parts:=array[private.timed_choose(array[name||', üniversite atölyesinde tesisat dersini tamamladı.',name||', üniversite hocasıyla tesisat çalışmasına katıldı.',name||', üniversitedeki tesisat dersinden yeni bilgilerle döndü.'])];
- else parts:=array[private.timed_choose(array[name||', örnek atölye işinde sızdıran bağlantının bakımını yaptı.',name||', tesisat atölyesinde mesleki uygulamasını tamamladı.',name||', örnek bağlantı bakımında tesisat becerisini kullandı.'])];end if;
- if r.previous_xp=0 then parts:=array_append(parts,private.timed_choose(array['Tesisatçılık yeteneğini öğrendi; yeni bir başlangıç yaptı.','Tesisatçılık, karakterinin öğrendiği yeteneklere katıldı.','Tesisatçılıkta ilk bilgisini edinerek yeteneği öğrendi.']));end if;
+ if a.kind='book'then
+  case a.book_step
+   when 1 then parts:=array[private.timed_choose(array[
+    'Bugün tesisatçılık kitabımın ilk bölümünü okudum. Yeni şeyler öğrenmeye başladım.',
+    'Kitabımın ilk bölümünü tamamladım. Temel tesisat bilgileri üzerinde çalıştım.',
+    'Tesisat kitabımı ilk kez okudum. Temel kavramları inceledim.'])];
+   when 2 then parts:=array[private.timed_choose(array[
+    'Kitabımın ikinci bölümünü tamamladım. Tesisat sistemlerini daha iyi anlıyorum.',
+    'Bugün tesisat kitabımın ikinci bölümünü okudum. Bilgilerimi pekiştirdim.',
+    'İkinci okumamı da tamamladım. Tesisat konusunda öğrendiklerimi geliştirdim.'])];
+   else parts:=array[private.timed_choose(array[
+    'Kitabımın son bölümünü de bitirdim. Okuduklarımı pekiştirdim.',
+    'Tesisat kitabımın üçüncü bölümünü tamamladım. Temel bilgilerimi gözden geçirdim.',
+    'Son okumamı da tamamladım. Kitabın üç aşamasını bitirdim.'])];
+  end case;
+ elsif a.kind='private_lesson'then parts:=array[private.timed_choose(array[
+  'Özel ders çalışmamı tamamladım. Tesisat konusunda yeni bilgiler öğrendim.',
+  'Bugünkü özel derste tesisat bilgimi pekiştirdim.',
+  'Özel dersimde tesisat üzerine çalıştım. Bilgilerimi geliştirdim.'])];
+ elsif a.kind='university'then parts:=array[private.timed_choose(array[
+  'Tesisat dersimi tamamladım. Konuyu daha ayrıntılı inceledim.',
+  'Kapsamlı tesisat çalışmamı bitirdim. Yeni bilgiler öğrendim.',
+  'Bugünkü tesisat dersinde bilgilerimi derinleştirdim.'])];
+ else parts:=array[private.timed_choose(array[
+  'Örnek atölye çalışmasında sızdıran bir bağlantının bakımını yaptım.',
+  'Bugün atölyede bir tesisat uygulamasını tamamladım.',
+  'Örnek bağlantı bakımında tesisat bilgimi kullandım.'])];end if;
+ if r.previous_xp=0 then parts:=array_append(parts,private.timed_choose(array[
+  'Tesisatçılıkta ilk bilgilerimi edindim. Yeni bir başlangıç yaptım.',
+  'Tesisatçılığı öğrenmeye başladım. Artık bu yeteneğimi geliştirebilirim.',
+  'Tesisatçılıkta ilk adımımı attım. Öğrenmeye devam etmek istiyorum.']));end if;
  select count(*)into n from private.xp_award_receipts rr join private.timed_activities t on t.id=rr.verification_ref where t.actor_id=a.actor_id and t.skill_code=a.skill_code and t.kind=a.kind and rr.earned_on=r.earned_on;
- if n>=2 then parts:=array_append(parts,private.timed_choose(array['Aynı gün tekrarlanan çalışma yorucuydu; verimi düştü.','Günün tekrarları yorgunluk getirdi; bu çalışmadan daha az verim aldı.','Yoğun tekrarın etkisiyle öğrenme verimliliği azaldı.']));end if;
+ if n>=2 then parts:=array_append(parts,private.timed_choose(array[
+  'Bugün aynı çalışmayı tekrarladım ama yorulduğumu hissediyorum.',
+  'Aynı gün yeniden çalıştım. Bu kez daha az verim aldım.',
+  'Tekrar çalışırken yoruldum. Biraz dinlenmeye ihtiyacım var.']));end if;
  select level into n from private.actor_skills where actor_id=a.actor_id and skill=a.skill_code;
- if n>r.previous_level then parts:=array_append(parts,private.timed_choose(array['Tesisatçılıkta '||n||'. seviyeye ulaştı.','Çalışmaları karşılığını buldu: Tesisatçılık seviyesi '||n||' oldu.','Tesisatçılıkta ilerledi ve '||n||'. seviyeye adım attı.']));end if;
- if a.kind='book'and a.book_step=3 then parts:=array_append(parts,private.timed_choose(array['Kitabın üç aşamasını da tamamladı; aynı kitap yeniden öğrenme hakkı sağlamıyor.','Kitabı bitirdi; bundan sonraki gelişim için başka faaliyetler seçebilir.','Üçüncü okumayla bu kitabın öğrenme katkısını tamamladı.']));end if;
- if n>=3 and r.previous_level<3 then parts:=array_append(parts,private.timed_choose(array['Kitapla temel öğrenme dönemi sona erdi; bu kitap artık gelişimine katkı sağlamıyor.','Temel kitap dönemini geride bıraktı; gelişimini ders ve uygulamayla sürdürebilir.','Üçüncü seviyeye ulaşınca temel tesisat kitabının öğrenme katkısı sona erdi.']));end if;
+ if n>r.previous_level then parts:=array_append(parts,private.timed_choose(array[
+  'Tesisatçılıkta '||n||'. seviyeye ulaştım. Geliştiğimi hissediyorum.',
+  'Çalışmalarımın karşılığını aldım: Tesisatçılıkta '||n||'. seviyedeyim.',
+  'Tesisatçılıkta ilerledim ve '||n||'. seviyeye adım attım.']));end if;
+ if a.kind='book'and a.book_step=3 then parts:=array_append(parts,private.timed_choose(array[
+  'Bu kitabın üç aşamasını da tamamladım. Gelişmek için başka çalışmalara yönelebilirim.',
+  'Bu kitabı bitirdim. Öğrenmeye başka faaliyetlerle devam edebilirim.',
+  'Üçüncü okumamla bu kitaptan öğrenebileceklerimi öğrendim.']));end if;
+ if n>=3 and r.previous_level<3 then parts:=array_append(parts,private.timed_choose(array[
+  'Artık temel tesisat kitabından öğrenerek gelişemem. Kendimi başka yöntemlerle geliştirmeliyim.',
+  'Temel kitapla gelişme dönemini geride bıraktım. Başka yöntemlere yönelmeliyim.',
+  'Bu temel kitapla artık gelişemiyorum. Derslere ve uygulamalara yönelebilirim.']));end if;
  new.text_tr:=array_to_string(parts,' ');return new;
 end$$;
 create trigger timed_journal_insert before insert on private.character_journal for each row execute function private.timed_journal_guard();

@@ -4,6 +4,12 @@ import{snapshot,connect,dbName,insertTestBan}from'./fixtures/trusted-learning/da
 const admin=new pg.Client({connectionString:'postgresql://postgres:local-test-only@127.0.0.1:55432/postgres'});await admin.connect();await admin.query('create database '+dbName);const db=await connect();
 let groups=0;const check=async(name,fn)=>{await fn();groups++;console.log('PASS',name);};
 const scalar=async(sql,args=[])=>Object.values((await db.query(sql,args)).rows[0])[0];
+function firstPerson(entry){
+ assert.ok(!/timed_fixture_[ab]/.test(entry.text),'journal text must not contain the character name');
+ assert.match(entry.text,/(?:okudum|tamamladım|bitirdim|çalıştım|pekiştirdim|derinleştirdim|öğrendim|kullandım|yaptım)/u);
+ assert.doesNotMatch(entry.text,/öğretmenim|hocam|üniversitede|müşterim|komşumun/iu);
+}
+
 try{
  const sql=await initialize(db),a=await player(db,'timed_fixture_a'),b=await player(db,'timed_fixture_b',5000);
  const before=await snapshot(db);const preservedGame=await snapshot(db,"schemaname in('public','cron')and tablename not in('wallets','wallet_transactions')");const oldJobs=(await db.query('select user_id,job,job_changed_at,side_job_started_at from public.wallets order by user_id')).rows;await check('migration commit preserves every old row; new model starts OFF',async()=>{
@@ -21,11 +27,14 @@ try{
   let r=await command(db,a,'start','book');assert.equal(r.accepted,true);const id=r.state.active.id;
   assert.equal((await command(db,a,'start','private_lesson')).accepted,false);
   await advance(db,1.99);assert.equal((await view(db,a)).active.id,id);assert.equal((await view(db,a)).skill.xp,0);
-  await advance(db,.01);r=await view(db,a);assert.equal(r.active,null);assert.equal(r.skill.xp,8);assert.equal(r.skill.learned,true);assert.equal(r.book.readCount,1);assert.equal(r.journal.length,1);
+  await advance(db,.01);r=await view(db,a);assert.equal(r.active,null);assert.equal(r.skill.xp,8);assert.equal(r.skill.learned,true);assert.equal(r.book.readCount,1);assert.equal(r.journal.length,1);firstPerson(r.journal[0]);assert.match(r.journal[0].text,/ilk/u);assert.doesNotMatch(r.journal[0].text,/ikinci|son bölüm|yoruld|az verim|dinlen/u);
  });
  await check('same-day book100/35/15 gives8/2/1; exactly3 reads, no second XP/journal on repeated finalization',async()=>{
   for(const expected of[10,11]){await command(db,a,'start','book');await advance(db,2);assert.equal((await view(db,a)).skill.xp,expected);}
   const r=await view(db,a);assert.equal(r.book.readCount,3);assert.equal(r.journal.length,3);assert.equal((await command(db,a,'start','book')).accepted,false);
+  const readings=[...r.journal].reverse();for(const[index,entry]of readings.entries()){firstPerson(entry);assert.match(entry.text,[/ilk/u,/ikinci|İkinci/u,/son|Son|üçüncü|Üçüncü/u][index]);}
+  for(const entry of readings.slice(1))assert.match(entry.text,/yoruld|az verim|dinlen/u);
+
   const hashes=await snapshot(db);await view(db,a);assert.deepEqual(await snapshot(db),hashes);
  });
  await check('public diary projection excludes wallet/Auth/XP ledgers and is visible to another resident',async()=>{
@@ -94,8 +103,28 @@ try{
   assert.equal(r.skill.xp,Number(await scalar("select sum(awarded_xp)from private.xp_award_receipts where actor_id=$1 and skill_code='plumbing'",[b.actor])));
   await db.query('select private.ensure_player_actor($1)',[b.user]);assert.equal((await view(db,b)).skill.xp,r.skill.xp);
   for(const{id}of(await db.query('select id from private.actors')).rows)await db.query('select private.a1_assert_actor($1)',[id]);
+  const entries=(await db.query(`select j.text_tr text,r.previous_level,(select max(e.next_level)from private.xp_progress_events e where e.actor_id=r.actor_id and e.skill_code=r.skill_code and e.kind='level'and e.proof_ids=array[r.claim_id]) level
+   from private.character_journal j join private.xp_award_receipts r on r.claim_id=j.claim_id`)).rows;
+  for(const entry of entries){firstPerson(entry);if(entry.level!==null){assert.ok(entry.level>entry.previous_level);assert.ok(entry.text.includes(entry.level+'. seviye'),entry.text);}}
+
  });
  await check('multiple sequential settlements in one owner transaction remain atomic; rollback restores XP, fee and journal',async()=>{const before=await snapshot(db);await db.query('begin');await command(db,b,'start','practice');await advance(db,5);await view(db,b);await command(db,b,'start','practice');await advance(db,5);await view(db,b);await db.query('rollback');assert.deepEqual(await snapshot(db),before);});
+ await check('text revisions affect new entries only; completed journals stay immutable and a retry cannot rewrite them',async()=>{
+  const current=sql.match(/create function private\.timed_journal_guard\(\)[\s\S]*?end\$\$;/)[0].replace('create function','create or replace function');
+  await db.query('begin');
+  // Disposable historical-copy fixture: old narration is stored once, never migrated.
+  await db.query(`create or replace function private.timed_choose(options text[])returns text language sql volatile security invoker set search_path=''as $$select options[1]$$`);
+  await db.query(current.replace('Özel ders çalışmamı tamamladım. Tesisat konusunda yeni bilgiler öğrendim.','timed_fixture_a, özel ders çalışmasını tamamladı.'));
+  const request=crypto.randomUUID();await command(db,a,'start','private_lesson',request);await advance(db,3);
+  const previous=(await view(db,a)).journal[0];assert.match(previous.text,/^timed_fixture_a,/);
+  const stored=(await db.query('select to_jsonb(j)row from private.character_journal j order by id')).rows;
+  await db.query(current);await view(db,a);await command(db,a,'start','private_lesson',request);
+  assert.deepEqual((await db.query('select to_jsonb(j)row from private.character_journal j order by id')).rows,stored);
+  await db.query('savepoint immutable_copy');await assert.rejects(()=>db.query("update private.character_journal set text_tr='Yeniden yazdım.'where id=$1",[previous.id]),e=>e.code==='23514');await db.query('rollback to savepoint immutable_copy');
+  await command(db,a,'start','private_lesson');await advance(db,3);firstPerson((await view(db,a)).journal[0]);
+  assert.equal(await scalar('select text_tr from private.character_journal where id=$1',[previous.id]),previous.text);
+  await db.query('rollback');
+ });
  await check('all old non-wallet game rows, cron definitions and job/side-job settings stay byte-identical',async()=>{assert.deepEqual(await snapshot(db,"schemaname in('public','cron')and tablename not in('wallets','wallet_transactions')"),preservedGame);assert.deepEqual((await db.query('select user_id,job,job_changed_at,side_job_started_at from public.wallets order by user_id')).rows,oldJobs);});
  await check('production mode is still OFF; runtime shutdown denies every write and snapshot settlement',async()=>{
   await db.query('select private.timed_enable_disposable(false)');const before=await snapshot(db);await assert.rejects(()=>command(db,a,'start','book'));await assert.rejects(()=>view(db,a));assert.deepEqual(await snapshot(db),before);

@@ -21,3 +21,21 @@ test('client identity/XP/time and unknown actions are rejected without contactin
   await assert.rejects(()=>service.snapshot('',{actor_id:crypto.randomUUID()}),LearningDenied);assert.equal(calls,0);
  }finally{await service.close();}
 });
+test('all33 journal alternatives use first-person narration without author prefixes or invented relationships',async()=>{
+ const sql=await readFile('supabase/migrations/20261128232432_simple_timed_learning_prototype.sql','utf8');
+ const guard=sql.match(/create function private\.timed_journal_guard\(\)[\s\S]*?end\$\$;/)[0];
+ assert.ok(!/\bname\b|username/.test(guard),'the narrator must not depend on a character name');
+ const groups=[...guard.matchAll(/timed_choose\(array\[([\s\S]*?)\]\)/g)];
+ assert.equal(groups.length,11); // Three reading stages + eight other event groups.
+ for(const[,choices]of groups){
+  const alternatives=choices.split(/,(?=(?:[^']*'[^']*')*[^']*$)/);
+  assert.equal(alternatives.length,3,'keep three distinct random alternatives per event');
+  const rendered=alternatives.map(expression=>[...expression.matchAll(/'(?:''|[^'])*'|\bn\b/g)].map(([token])=>token==='n'?'3':token.slice(1,-1).replaceAll("''","'")).join(''));
+  assert.equal(new Set(rendered).size,3);
+  for(const text of rendered){
+   assert.match(text,/\p{L}+(?:dım|dim|dum|düm|tım|tim|tum|tüm|yorum|yim|yım|bilirim|meliyim|emem)(?=[.!:;\s])/u,text);
+   assert.doesNotMatch(text,/(?:tamamladı|öğrendi|aldı|çalıştı|yaptı|ulaştı|geliştirdi)[.!;]/u,text);
+   assert.doesNotMatch(text,/öğretmenim|eğitmenim|hocam|üniversitede|üniversiteye|müşterim|komşum|evinde/iu,text);
+  }
+ }
+});

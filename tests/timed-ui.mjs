@@ -18,7 +18,7 @@ try{
  assert.match(render(TimedSkills,{...common,section:'library'}),/1\/3 okundu/);
  const closed=render(TimedSkills,{...common,section:'library',data:{...data,book:{...data.book,closed:true}}});assert.match(closed,/disabled=""[^>]*>Kitap okumaya kapalı/);
  assert.match(render(CharacterJournal,{data}),/Hikâyen yeni başlıyor/);
- const journal=render(CharacterJournal,{data:{...data,journal:[{id:'entry',kind:'book',occurredAt:data.serverNow,text:'Deniz <güvenli> kitap okudu.'}]}});assert.match(journal,/&lt;güvenli&gt;/);assert.ok(!journal.includes('walletBalance'));
+ const journal=render(CharacterJournal,{data:{...data,journal:[{id:'entry',kind:'book',occurredAt:data.serverNow,text:'Bugün <güvenli> bir kitap okudum.'}]}});assert.match(journal,/&lt;güvenli&gt;/);assert.ok(!journal.includes('walletBalance'));
  assert.match(render(CharacterJournal,{data:{unavailable:true,journal:[]}}),/erişilemiyor/);
  console.log('PASS timed UI: learned level0, countdown, fatigue rounding, library3-stage closure, empty/private journal and safe text rendering.');
 }finally{await vite.close();}
