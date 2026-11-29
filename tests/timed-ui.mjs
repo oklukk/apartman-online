@@ -16,9 +16,9 @@ try{
  const common={data,busy:false,onCommand:()=>{},onRefresh:()=>{}};
  const skill=render(TimedSkills,{...common,section:'skills'});assert.match(skill,/Öğrenildi/);assert.match(skill,/8 XP/);assert.match(skill,/%35/);assert.match(skill,/→ 2 XP/);assert.ok(!/Sınavı başlat|70 XP|110 XP|haftalık 7/.test(skill));
  assert.match(render(TimedSkills,{...common,section:'library'}),/1\/3 okundu/);
- const closed=render(TimedSkills,{...common,section:'library',data:{...data,book:{...data.book,closed:true}}});assert.match(closed,/disabled=""[^>]*>Kitap okumaya kapalı/);
+ const closed=render(TimedSkills,{...common,section:'library',data:{...data,book:{...data.book,closed:true}}});assert.match(closed,/Bu kitap artık gelişimine katkı sağlamıyor/);assert.match(closed,/href="#\/profilim\/envanter"/);
  assert.match(render(CharacterJournal,{data}),/Hikâyen yeni başlıyor/);
  const journal=render(CharacterJournal,{data:{...data,journal:[{id:'entry',kind:'book',occurredAt:data.serverNow,text:'Bugün <güvenli> bir kitap okudum.'}]}});assert.match(journal,/&lt;güvenli&gt;/);assert.ok(!journal.includes('walletBalance'));
  assert.match(render(CharacterJournal,{data:{unavailable:true,journal:[]}}),/erişilemiyor/);
- console.log('PASS timed UI: learned level0, countdown, fatigue rounding, library3-stage closure, empty/private journal and safe text rendering.');
+ console.log('PASS timed UI: learned level0, countdown, fatigue rounding, bookstore3-stage closure and inventory navigation, empty/private journal and safe text rendering.');
 }finally{await vite.close();}

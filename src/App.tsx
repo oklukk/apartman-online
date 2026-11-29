@@ -33,6 +33,7 @@ import { Avatar } from './components/Avatar';
 import { ResidentDirectory } from './components/BuildingWorld';
 import { ResidentFullProfile, ResidentQuickProfile } from './components/ResidentProfiles';
 import { LiveTimedScreen, LiveCharacterJournal } from './components/timed/LiveTimed';
+import { LiveInventory } from './components/inventory/LiveInventory';
 import './styles/social-world.css';
 import './styles/account-settings.css';
 import { useAppearance } from './useAppearance';
@@ -453,8 +454,12 @@ export function App() {
             </div>
           </section>
         ) : tab === "Profilim" ? (
-          <> <MyProfile name={myProfile?.username || 'Hesabım'} userId={session.user.id} resident={residents.find(r => r.userId === session.user.id)} />
-             <LiveCharacterJournal key={session.user.id} profileId={session.user.id} enabled={!!me}/></>
+          <> <SectionNav route={route}/>
+              {section==='envanter'?<LiveInventory key={session.user.id+':character'} location="carried"/>:<>
+               <MyProfile name={myProfile?.username || 'Hesabım'} userId={session.user.id} resident={residents.find(r => r.userId === session.user.id)} />
+               <LiveCharacterJournal key={session.user.id} profileId={session.user.id} enabled={!!me}/>
+              </>}
+             </>
         ) : tab === "Ayarlar" ? (
           <SettingsScreen theme={theme} onTheme={setTheme} appearance={appearance} onAppearance={setAppearance} canPersist={canPersist} view={section==='gizlilik'?'gizlilik':'gorunum'} blocked={(data?.blocks || []).map(b=>({userId:b.blocked_id,resident:residents.find(r=>r.userId===b.blocked_id)}))} resident={!!me} loading={!data} busy={busy} onUnblock={toggleResidentBlock}/>
         ) : route.page === 'security' ? (
@@ -531,7 +536,8 @@ export function App() {
             {tab === 'Apartman' && section === 'kesfet' && <BuildingScene data={data} username={username} units={units} viewerId={session.user.id} target={route.target} onResident={openResident}/>}
             {tab === "Dairem" && (
               <>
-                {section === 'yetenekler' || section === 'kutuphane' ?
+                {section === 'envanter' ? <LiveInventory key={session.user.id+':home'} location="home"/> :
+                  section === 'yetenekler' || section === 'kutuphane' ?
                    <LiveTimedScreen key={session.user.id + ':' + section} section={section === 'yetenekler' ? 'skills' : 'library'}/> : <>
                    <div hidden={section !== 'daire'}><HomeScene name={myProfile?.username || 'Komşu'} number={myApartment?.number || 0} building={building?.name || ''}/></div>
                    <div hidden={section === 'daire'}><EconomyPanel data={data} busy={busy} perform={perform} view={section === 'isler' ? 'work' : 'wallet'}/></div>
