@@ -91,10 +91,14 @@ Chromium: 320/390/768/1440, açık/koyu tema, büyük yazı/kompakt/hareket azal
 
 Kalan sınırlar: araçların gerçek kullanımı/satışı, ticaret, birden çok kitap kopyası, daire devri ve ortak envanter kapsam dışıdır. Harici personel kapasite ayarlama arayüzü eklenmedi; yalnız güvenilir DB sahibi ve sunucu kontrolleri vardır. Gerçek hosted Auth/MFA/Realtime ve tam PostgREST kabulü yayın öncesi ayrıca yapılmalıdır.
 
-## Bu teslimin sonuç kaydı
+## İlk teslimin tarihsel sonuç kaydı
 
 - Kaynak: **124/124 başarılı**; UI, learning UI, timed UI ve inventory UI başarılı; TypeScript/Vite build başarılı.
 - SQL paketleri: `test:sql`, `test:v02`, `test:rbac`, `test:advanced`, `test:a1`, `test:a1-player`, `test:a1-npc`, `test:a2`, `test:a2-npc`, `test:learning`, `test:xp`, `test:xp-level`, `test:xp-deferred`, `test:timed`, `test:books`, `test:inventory`, `test:learning-server` başarılı.
 - Yerel gerçek Auth HTTP + SQL köprüsü: **23 kontrol grubu** başarılı. Güncel beş envanter grubunun yanında önceki 18 grup da korundu.
 - Chromium: yedi davranış grubu; dört genişlik, iki tema; 27 gerçek PNG. Uzak istek ve JavaScript hatası yok. PNG'ler sentetik isimli izole fixture'a aittir.
 - `test:db`: **çalıştırılamadı**, `work/local-status.json` eksik. Tam yerel Supabase/PostgREST ve canlı Auth/MFA/Realtime kabulü yapılmadı. Önceki başarılı paketlerin yerine bu testi başarılı saymıyoruz.
+
+## Son yayın öncesi kabul
+
+Önceki `test:db` engeli giderildi: gerçek yerel Auth/PostgREST/Realtime ile13 temel ve8 envanter/MFA HTTP grubu geçti. SQL köprüsü ve sentetik tarayıcı testleri geriye dönük gerçek protokol testi sayılmadı. Güncel PR değerlendirmesi, salt okunur canlı ön kontrol ve güvenli yayın sırası [INVENTORY_PRE_RELEASE.md](INVENTORY_PRE_RELEASE.md) içindedir.

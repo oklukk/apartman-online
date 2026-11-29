@@ -52,6 +52,10 @@ jobs:
       - run: npm run test:learning-server
       - name: Disposable Supabase Auth HTTP acceptance (no hosted credentials)
         run: npm run test:inventory-auth
+      - name: Prepare pinned real local Auth/PostgREST/Realtime acceptance
+        run: npm run prepare:inventory-http
+      - name: Real Auth/PostgREST inventory, TOTP MFA and Realtime acceptance
+        run: npm run test:inventory-http
   build:
     runs-on: ubuntu-latest
     steps:

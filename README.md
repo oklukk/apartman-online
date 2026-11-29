@@ -1,6 +1,7 @@
 # APARTMAN v0.2
 
 Kitap/öğrenme kabul düzeltmeleri ve 10/50 birim karakter/daire envanteri: [iki aşamalı teknik teslim](docs/INVENTORY.md). Bu belge canlı migration veya yayın yapıldığı anlamına gelmez.
+Gerçek yerel Auth/PostgREST/Realtime/TOTP ve salt okunur canlı geçiş denetimi: [yayın öncesi kabul raporu](docs/INVENTORY_PRE_RELEASE.md).
 
 UI/UX v1 sunum iyileştirmeleri, test sonuçları ve bekleyen tarayıcı kontrol listesi: [UI yenileme notları](docs/UI_REFRESH_V1.md).
 

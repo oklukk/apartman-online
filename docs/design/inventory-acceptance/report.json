@@ -1,0 +1,139 @@
+{
+  "environment": "Actual App/GoTrue/PostgREST/Realtime, all loopback; disposable users only",
+  "screenshots": {
+    "skills-390-light": {
+      "pixels": [
+        390,
+        2531
+      ],
+      "viewport": {
+        "colors": 2244,
+        "non_dominant_fraction": 0.4897
+      },
+      "regions": {
+        "actual-content": {
+          "colors": 580,
+          "non_dominant_fraction": 0.1096
+        }
+      }
+    },
+    "home-390-light": {
+      "pixels": [
+        390,
+        1863
+      ],
+      "viewport": {
+        "colors": 2261,
+        "non_dominant_fraction": 0.5087
+      },
+      "regions": {
+        "actual-content": {
+          "colors": 768,
+          "non_dominant_fraction": 0.2524
+        }
+      }
+    },
+    "skills-1440-light": {
+      "pixels": [
+        1440,
+        1575
+      ],
+      "viewport": {
+        "colors": 2258,
+        "non_dominant_fraction": 0.5127
+      },
+      "regions": {
+        "actual-content": {
+          "colors": 593,
+          "non_dominant_fraction": 0.0838
+        }
+      }
+    },
+    "home-1440-light": {
+      "pixels": [
+        1440,
+        1294
+      ],
+      "viewport": {
+        "colors": 2286,
+        "non_dominant_fraction": 0.4506
+      },
+      "regions": {
+        "actual-content": {
+          "colors": 589,
+          "non_dominant_fraction": 0.1435
+        }
+      }
+    },
+    "skills-390-dark": {
+      "pixels": [
+        390,
+        2531
+      ],
+      "viewport": {
+        "colors": 2186,
+        "non_dominant_fraction": 0.4897
+      },
+      "regions": {
+        "actual-content": {
+          "colors": 574,
+          "non_dominant_fraction": 0.1095
+        }
+      }
+    },
+    "home-390-dark": {
+      "pixels": [
+        390,
+        1863
+      ],
+      "viewport": {
+        "colors": 2212,
+        "non_dominant_fraction": 0.5086
+      },
+      "regions": {
+        "actual-content": {
+          "colors": 756,
+          "non_dominant_fraction": 0.2524
+        }
+      }
+    },
+    "skills-1440-dark": {
+      "pixels": [
+        1440,
+        1575
+      ],
+      "viewport": {
+        "colors": 2193,
+        "non_dominant_fraction": 0.5127
+      },
+      "regions": {
+        "actual-content": {
+          "colors": 578,
+          "non_dominant_fraction": 0.0838
+        }
+      }
+    },
+    "home-1440-dark": {
+      "pixels": [
+        1440,
+        1294
+      ],
+      "viewport": {
+        "colors": 2208,
+        "non_dominant_fraction": 0.4506
+      },
+      "regions": {
+        "actual-content": {
+          "colors": 590,
+          "non_dominant_fraction": 0.1434
+        }
+      }
+    }
+  },
+  "checks": [
+    "Real login form + persisted Auth session + learned level0/XP8 after reload",
+    "Real component data at320/390/768/1440, light/dark, no overflow; canonical home book remains after reconnect"
+  ],
+  "remote_requests": [],
+  "page_errors": []
+}

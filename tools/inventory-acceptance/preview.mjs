@@ -1,0 +1,5 @@
+// Actual App -> actual local Auth/PostgREST/Realtime, no mock API or fixture shell.
+import{createServer}from'vite';import{readFile}from'node:fs/promises';
+const c=JSON.parse(await readFile('work/local-status.json','utf8'));if(c.DISPOSABLE_STACK!=='inventory-http-v1'||c.API_URL!=='http://127.0.0.1:54321')throw Error('Only disposable loopback configuration accepted');
+const server=await createServer({envDir:false,plugins:[{name:'local-font-isolation',enforce:'pre',transform(code,id){if(id.split('?')[0].endsWith('/src/style.css'))return code.replace(/^@import[^\n]*\n/,'');}}],define:{'import.meta.env.VITE_SUPABASE_URL':JSON.stringify(c.API_URL),'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY':JSON.stringify(c.ANON_KEY)},server:{host:'127.0.0.1',port:5183,strictPort:true}});await server.listen();console.log('Actual local App preview at http://127.0.0.1:5183/apartman-online/; no hosted access');
+for(const signal of['SIGTERM','SIGINT']){process.removeAllListeners(signal);process.once(signal,()=>void server.close().then(()=>process.exit()));}

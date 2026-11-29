@@ -37,7 +37,9 @@
     "test:inventory-ui": "node tests/inventory-ui.mjs",
     "test:inventory-auth": "node tools/test-learning-auth.mjs --inventory",
     "preview:inventory": "node tools/serve-inventory-preview.mjs",
-    "test:inventory-browser": "python3 tools/check-inventory-preview.py"
+    "test:inventory-browser": "python3 tools/check-inventory-preview.py",
+    "test:inventory-http": "node tools/inventory-acceptance/run.mjs --realtime-release",
+    "prepare:inventory-http": "node tools/inventory-acceptance/prepare.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",
