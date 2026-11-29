@@ -47,7 +47,7 @@ begin
 end$$;
 
 -- Public entrypoints are narrow; privileged tables/functions stay private.
-create or replace function public.timed_v1_snapshot(target_profile uuid default null)
+create or replace function private.timed_v1_snapshot(target_profile uuid default null)
 returns jsonb language plpgsql volatile security definer set search_path='' as $$
 declare u uuid;claims jsonb;sid uuid;expiry bigint;
 begin
@@ -61,7 +61,7 @@ begin
  return private.timed_snapshot(u,sid,expiry,target_profile);
 end$$;
 
-create or replace function public.timed_v1_command(operation text,request_id uuid,activity_kind text default null)
+create or replace function private.timed_v1_command(operation text,request_id uuid,activity_kind text default null)
 returns jsonb language plpgsql volatile security definer set search_path='' as $$
 declare u uuid;claims jsonb;sid uuid;expiry bigint;
 begin
@@ -75,9 +75,23 @@ begin
  return private.timed_command(u,sid,expiry,operation,request_id,activity_kind);
 end$$;
 
-revoke all on function public.timed_v1_snapshot(uuid), public.timed_v1_command(text,uuid,text)
+-- Invoker-only public facades follow the repository's existing security rule.
+create or replace function public.timed_v1_snapshot(target_profile uuid default null)
+returns jsonb language sql volatile security invoker set search_path='' as $
+ select private.timed_v1_snapshot(target_profile)
+$;
+create or replace function public.timed_v1_command(operation text,request_id uuid,activity_kind text default null)
+returns jsonb language sql volatile security invoker set search_path='' as $
+ select private.timed_v1_command(operation,request_id,activity_kind)
+$;
+
+revoke all on function private.timed_v1_snapshot(uuid),private.timed_v1_command(text,uuid,text)
  from public,anon,authenticated,service_role;
-grant execute on function public.timed_v1_snapshot(uuid), public.timed_v1_command(text,uuid,text)
+grant execute on function private.timed_v1_snapshot(uuid),private.timed_v1_command(text,uuid,text)
+ to authenticated;
+revoke all on function public.timed_v1_snapshot(uuid),public.timed_v1_command(text,uuid,text)
+ from public,anon,authenticated,service_role;
+grant execute on function public.timed_v1_snapshot(uuid),public.timed_v1_command(text,uuid,text)
  to authenticated;
 
 -- Activation applies ONLY in the named hosted production database.
