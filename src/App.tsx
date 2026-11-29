@@ -32,6 +32,7 @@ import { useQuickProfile } from './useQuickProfile';
 import { Avatar } from './components/Avatar';
 import { ResidentDirectory } from './components/BuildingWorld';
 import { ResidentFullProfile, ResidentQuickProfile } from './components/ResidentProfiles';
+import { LiveTimedScreen, LiveCharacterJournal } from './components/timed/LiveTimed';
 import './styles/social-world.css';
 import './styles/account-settings.css';
 import { useAppearance } from './useAppearance';
@@ -452,7 +453,8 @@ export function App() {
             </div>
           </section>
         ) : tab === "Profilim" ? (
-          <MyProfile name={myProfile?.username || 'Hesabım'} userId={session.user.id} resident={residents.find(r => r.userId === session.user.id)} />
+          <> <MyProfile name={myProfile?.username || 'Hesabım'} userId={session.user.id} resident={residents.find(r => r.userId === session.user.id)} />
+             <LiveCharacterJournal key={session.user.id} profileId={session.user.id} enabled={!!me}/></>
         ) : tab === "Ayarlar" ? (
           <SettingsScreen theme={theme} onTheme={setTheme} appearance={appearance} onAppearance={setAppearance} canPersist={canPersist} view={section==='gizlilik'?'gizlilik':'gorunum'} blocked={(data?.blocks || []).map(b=>({userId:b.blocked_id,resident:residents.find(r=>r.userId===b.blocked_id)}))} resident={!!me} loading={!data} busy={busy} onUnblock={toggleResidentBlock}/>
         ) : route.page === 'security' ? (
@@ -499,7 +501,8 @@ export function App() {
             </form>
           </section>
         ) : route.page === 'resident' ? (
-          <ResidentFullProfile resident={residents.find(r => r.userId === route.userId)} own={route.userId === session.user.id} blocked={data.blocks.some(b => b.blocked_id === route.userId)} busy={busy} back={route.from || routeHref({page:'neighbors',section:'sakinler'})} onBlock={() => toggleResidentBlock(route.userId || '')}/>
+          <> <ResidentFullProfile resident={residents.find(r => r.userId === route.userId)} own={route.userId === session.user.id} blocked={data.blocks.some(b => b.blocked_id === route.userId)} busy={busy} back={route.from || routeHref({page:'neighbors',section:'sakinler'})} onBlock={() => toggleResidentBlock(route.userId || '')}/>
+             <LiveCharacterJournal key={route.userId} profileId={route.userId || ''} enabled={!!residents.find(r => r.userId === route.userId)}/></>
         ) : (
           <div className={'player-screens player-'+route.page+' player-view-'+(section || 'default')}>
             {tab !== 'Bugün' && <section className="page-heading">
@@ -528,8 +531,11 @@ export function App() {
             {tab === 'Apartman' && section === 'kesfet' && <BuildingScene data={data} username={username} units={units} viewerId={session.user.id} target={route.target} onResident={openResident}/>}
             {tab === "Dairem" && (
               <>
-                <div hidden={section !== 'daire'}><HomeScene name={myProfile?.username || 'Komşu'} number={myApartment?.number || 0} building={building?.name || ''}/></div>
-                <div hidden={section === "daire"}><EconomyPanel data={data} busy={busy} perform={perform} view={section === "isler" ? "work" : "wallet"} /></div>
+                {section === 'yetenekler' || section === 'kutuphane' ?
+                   <LiveTimedScreen key={session.user.id} section={section === 'yetenekler' ? 'skills' : 'library'}/> : <>
+                   <div hidden={section !== 'daire'}><HomeScene name={myProfile?.username || 'Komşu'} number={myApartment?.number || 0} building={building?.name || ''}/></div>
+                   <div hidden={section === 'daire'}><EconomyPanel data={data} busy={busy} perform={perform} view={section === 'isler' ? 'work' : 'wallet'}/></div>
+                   </>}
               </>
             )}
             {tab === "Komşular" && (
