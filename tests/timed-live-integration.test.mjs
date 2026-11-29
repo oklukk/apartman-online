@@ -7,7 +7,7 @@ test('live player navigation exposes skill/library and social diaries',()=>{
  const nav=read('src/navigation.ts');
  const app=read('src/App.tsx');
  assert.match(nav,/key:\s*'yetenekler',\s*label:\s*'Yetenekler'/);
- assert.match(nav,/key:\s*'kutuphane',\s*label:\s*'Kitapçı \/ Kütüphane'/);
+ assert.match(nav,/key:\s*'kutuphane',\s*label:\s*'Kitapçı'/);
  assert.match(app,/LiveTimedScreen/);
  assert.match(app,/LiveCharacterJournal/);
 });
