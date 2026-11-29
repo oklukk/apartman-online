@@ -532,7 +532,7 @@ export function App() {
             {tab === "Dairem" && (
               <>
                 {section === 'yetenekler' || section === 'kutuphane' ?
-                   <LiveTimedScreen key={session.user.id} section={section === 'yetenekler' ? 'skills' : 'library'}/> : <>
+                   <LiveTimedScreen key={session.user.id + ':' + section} section={section === 'yetenekler' ? 'skills' : 'library'}/> : <>
                    <div hidden={section !== 'daire'}><HomeScene name={myProfile?.username || 'Komşu'} number={myApartment?.number || 0} building={building?.name || ''}/></div>
                    <div hidden={section === 'daire'}><EconomyPanel data={data} busy={busy} perform={perform} view={section === 'isler' ? 'work' : 'wallet'}/></div>
                    </>}

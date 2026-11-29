@@ -55,7 +55,7 @@ export function LiveTimedScreen({section}:{section:'skills'|'library'}){
   </header>
   {error&&<p role="alert">{error} <button type="button" className="secondary" onClick={()=>{void refresh();}}>Durumu yeniden kontrol et</button></p>}
   {message&&<p role="status">{message}</p>}
-  {!data?<p role="status">Yetenek bilgileri yükleniyor…</p>:
+  {!data?(error?<p role="status">Yetenek bilgileri yüklenemedi. Durumu yeniden kontrol edin.</p>:<p role="status">Yetenek bilgileri yükleniyor…</p>):
    <TimedSkills data={data} section={section} busy={busy||!!error} onCommand={cmd=>{void command(cmd);}} onRefresh={refresh}/>}
  </section>;
 }
