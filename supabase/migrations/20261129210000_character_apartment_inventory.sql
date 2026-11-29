@@ -90,7 +90,7 @@ from private.timed_library l where l.skill_code='plumbing'
 on conflict do nothing;
 
 create function private.inventory_state(a uuid) returns jsonb
-language plpgsql stable security invoker set search_path='' as $$
+language plpgsql volatile security invoker set search_path='' as $$
 declare carried jsonb;home_items jsonb;used_slots integer;own jsonb;
 begin
  own:=private.timed_own_state(a);
@@ -140,16 +140,16 @@ begin
  perform private.timed_finalize(a);
  return private.inventory_state(a);
 end$$;
-create function private.inventory_v1_move(request_id uuid,item_id uuid,to_location text)
+create function private.inventory_v1_move(move_request uuid,item_id uuid,to_location text)
  returns jsonb language plpgsql volatile security definer set search_path='' as $$
 declare a uuid;old_row private.inventory_items;prior private.inventory_moves;
 begin
  a:=private.inventory_actor();
- if request_id is null or item_id is null or to_location not in('carried','home')
+ if move_request is null or item_id is null or to_location not in('carried','home')
     or to_location is null then
    raise exception using errcode='22023',message='Geçerli eşya ve hedef envanter gerekli';
  end if;
- select * into prior from private.inventory_moves where inventory_moves.request_id=inventory_v1_move.request_id;
+ select * into prior from private.inventory_moves mv where mv.request_id=move_request;
  if found then
   if prior.actor_id<>a or prior.item_id<>item_id or prior.destination<>to_location then
    raise exception using errcode='23514',message='Bu işlem kimliği başka işlem için kullanılmış';
@@ -163,7 +163,7 @@ begin
   update private.inventory_items set location=to_location where id=old_row.id and actor_id=a;
  end if;
  insert into private.inventory_moves(request_id,actor_id,item_id,destination)
- values(request_id,a,item_id,to_location);
+ values(move_request,a,item_id,to_location);
  return private.inventory_state(a);
 end$$;
 
