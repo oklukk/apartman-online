@@ -1,0 +1,448 @@
+{
+  "environment": "Real Chromium + real disposable inventory PostgreSQL; synthetic App/Auth shell, NO hosted access",
+  "checks": [
+    "320/390/768/1440, light/dark: character/home capacity, weighted quantities and responsive layout; nonblank PNG content guard",
+    "Real UI: full book move and partial tool stack move update both containers; reload preserves quantities/ownership",
+    "Book reads in home, active transfer disabled, offline clock advance settles once, owned book remains and can move after completion",
+    "Library and skill pages agree with inventory: paid/owned, home location, read1/3, learned level0 and exactly8 XP",
+    "Large text/compact/reduced-motion preferences: four widths and both themes remain readable without horizontal overflow",
+    "Keyboard skip link retains visible focus and reaches main; transfer labels and progress indicators are accessible",
+    "Malformed server response cannot produce a success notice or further moves; refresh recovers verified state"
+  ],
+  "screenshots": {
+    "character-390-light": {
+      "pixels": [
+        390,
+        1664
+      ],
+      "viewport": {
+        "colors": 2190,
+        "non_dominant_fraction": 0.489
+      },
+      "regions": {
+        "content": {
+          "colors": 455,
+          "non_dominant_fraction": 0.0905
+        }
+      }
+    },
+    "character-1440-light": {
+      "pixels": [
+        1440,
+        1217
+      ],
+      "viewport": {
+        "colors": 2216,
+        "non_dominant_fraction": 0.427
+      },
+      "regions": {
+        "content": {
+          "colors": 464,
+          "non_dominant_fraction": 0.0934
+        }
+      }
+    },
+    "character-390-dark": {
+      "pixels": [
+        390,
+        1664
+      ],
+      "viewport": {
+        "colors": 2167,
+        "non_dominant_fraction": 0.4889
+      },
+      "regions": {
+        "content": {
+          "colors": 443,
+          "non_dominant_fraction": 0.0905
+        }
+      }
+    },
+    "character-1440-dark": {
+      "pixels": [
+        1440,
+        1217
+      ],
+      "viewport": {
+        "colors": 2204,
+        "non_dominant_fraction": 0.4269
+      },
+      "regions": {
+        "content": {
+          "colors": 454,
+          "non_dominant_fraction": 0.0934
+        }
+      }
+    },
+    "home-390-light": {
+      "pixels": [
+        390,
+        1707
+      ],
+      "viewport": {
+        "colors": 2532,
+        "non_dominant_fraction": 0.5299
+      },
+      "regions": {
+        "content": {
+          "colors": 564,
+          "non_dominant_fraction": 0.1205
+        }
+      }
+    },
+    "home-1440-light": {
+      "pixels": [
+        1440,
+        1122
+      ],
+      "viewport": {
+        "colors": 2556,
+        "non_dominant_fraction": 0.5169
+      },
+      "regions": {
+        "content": {
+          "colors": 483,
+          "non_dominant_fraction": 0.0589
+        }
+      }
+    },
+    "home-390-dark": {
+      "pixels": [
+        390,
+        1707
+      ],
+      "viewport": {
+        "colors": 2499,
+        "non_dominant_fraction": 0.5298
+      },
+      "regions": {
+        "content": {
+          "colors": 557,
+          "non_dominant_fraction": 0.1205
+        }
+      }
+    },
+    "home-1440-dark": {
+      "pixels": [
+        1440,
+        1122
+      ],
+      "viewport": {
+        "colors": 2494,
+        "non_dominant_fraction": 0.5168
+      },
+      "regions": {
+        "content": {
+          "colors": 479,
+          "non_dominant_fraction": 0.0588
+        }
+      }
+    },
+    "character-viewport-390-light": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1963,
+        "non_dominant_fraction": 0.4712
+      },
+      "regions": {
+        "content": {
+          "colors": 428,
+          "non_dominant_fraction": 0.0854
+        }
+      }
+    },
+    "character-viewport-390-dark": {
+      "pixels": [
+        390,
+        844
+      ],
+      "viewport": {
+        "colors": 1938,
+        "non_dominant_fraction": 0.4711
+      },
+      "regions": {
+        "content": {
+          "colors": 416,
+          "non_dominant_fraction": 0.0854
+        }
+      }
+    },
+    "active-reading-390-light": {
+      "pixels": [
+        390,
+        2526
+      ],
+      "viewport": {
+        "colors": 2673,
+        "non_dominant_fraction": 0.4501
+      },
+      "regions": {
+        "content": {
+          "colors": 329,
+          "non_dominant_fraction": 0.1082
+        }
+      }
+    },
+    "active-reading-1440-light": {
+      "pixels": [
+        1440,
+        1599
+      ],
+      "viewport": {
+        "colors": 2689,
+        "non_dominant_fraction": 0.517
+      },
+      "regions": {
+        "content": {
+          "colors": 339,
+          "non_dominant_fraction": 0.0573
+        }
+      }
+    },
+    "active-reading-390-dark": {
+      "pixels": [
+        390,
+        2526
+      ],
+      "viewport": {
+        "colors": 2627,
+        "non_dominant_fraction": 0.45
+      },
+      "regions": {
+        "content": {
+          "colors": 321,
+          "non_dominant_fraction": 0.1081
+        }
+      }
+    },
+    "active-reading-1440-dark": {
+      "pixels": [
+        1440,
+        1599
+      ],
+      "viewport": {
+        "colors": 2628,
+        "non_dominant_fraction": 0.5187
+      },
+      "regions": {
+        "content": {
+          "colors": 326,
+          "non_dominant_fraction": 0.0573
+        }
+      }
+    },
+    "library-390-light": {
+      "pixels": [
+        390,
+        1505
+      ],
+      "viewport": {
+        "colors": 2364,
+        "non_dominant_fraction": 0.4573
+      },
+      "regions": {
+        "content": {
+          "colors": 983,
+          "non_dominant_fraction": 0.1929
+        }
+      }
+    },
+    "library-1440-light": {
+      "pixels": [
+        1440,
+        1107
+      ],
+      "viewport": {
+        "colors": 2533,
+        "non_dominant_fraction": 0.4412
+      },
+      "regions": {
+        "content": {
+          "colors": 1017,
+          "non_dominant_fraction": 0.1618
+        }
+      }
+    },
+    "library-390-dark": {
+      "pixels": [
+        390,
+        1505
+      ],
+      "viewport": {
+        "colors": 2307,
+        "non_dominant_fraction": 0.4571
+      },
+      "regions": {
+        "content": {
+          "colors": 960,
+          "non_dominant_fraction": 0.1929
+        }
+      }
+    },
+    "library-1440-dark": {
+      "pixels": [
+        1440,
+        1107
+      ],
+      "viewport": {
+        "colors": 2484,
+        "non_dominant_fraction": 0.4411
+      },
+      "regions": {
+        "content": {
+          "colors": 1018,
+          "non_dominant_fraction": 0.1618
+        }
+      }
+    },
+    "learned-skill-390-light": {
+      "pixels": [
+        390,
+        2604
+      ],
+      "viewport": {
+        "colors": 2536,
+        "non_dominant_fraction": 0.5255
+      },
+      "regions": {
+        "content": {
+          "colors": 743,
+          "non_dominant_fraction": 0.1447
+        }
+      }
+    },
+    "learned-skill-1440-light": {
+      "pixels": [
+        1440,
+        1610
+      ],
+      "viewport": {
+        "colors": 2556,
+        "non_dominant_fraction": 0.5233
+      },
+      "regions": {
+        "content": {
+          "colors": 593,
+          "non_dominant_fraction": 0.0838
+        }
+      }
+    },
+    "learned-skill-390-dark": {
+      "pixels": [
+        390,
+        2604
+      ],
+      "viewport": {
+        "colors": 2483,
+        "non_dominant_fraction": 0.5255
+      },
+      "regions": {
+        "content": {
+          "colors": 727,
+          "non_dominant_fraction": 0.1446
+        }
+      }
+    },
+    "learned-skill-1440-dark": {
+      "pixels": [
+        1440,
+        1610
+      ],
+      "viewport": {
+        "colors": 2488,
+        "non_dominant_fraction": 0.5232
+      },
+      "regions": {
+        "content": {
+          "colors": 578,
+          "non_dominant_fraction": 0.0838
+        }
+      }
+    },
+    "preferences-390-light": {
+      "pixels": [
+        390,
+        2465
+      ],
+      "viewport": {
+        "colors": 2462,
+        "non_dominant_fraction": 0.5115
+      },
+      "regions": {
+        "content": {
+          "colors": 465,
+          "non_dominant_fraction": 0.1021
+        }
+      }
+    },
+    "preferences-1440-light": {
+      "pixels": [
+        1440,
+        1477
+      ],
+      "viewport": {
+        "colors": 2500,
+        "non_dominant_fraction": 0.5358
+      },
+      "regions": {
+        "content": {
+          "colors": 465,
+          "non_dominant_fraction": 0.0611
+        }
+      }
+    },
+    "preferences-390-dark": {
+      "pixels": [
+        390,
+        2465
+      ],
+      "viewport": {
+        "colors": 2418,
+        "non_dominant_fraction": 0.5114
+      },
+      "regions": {
+        "content": {
+          "colors": 462,
+          "non_dominant_fraction": 0.1021
+        }
+      }
+    },
+    "preferences-1440-dark": {
+      "pixels": [
+        1440,
+        1477
+      ],
+      "viewport": {
+        "colors": 2447,
+        "non_dominant_fraction": 0.5358
+      },
+      "regions": {
+        "content": {
+          "colors": 461,
+          "non_dominant_fraction": 0.0611
+        }
+      }
+    },
+    "invalid-response-390": {
+      "pixels": [
+        390,
+        1339
+      ],
+      "viewport": {
+        "colors": 2318,
+        "non_dominant_fraction": 0.5821
+      },
+      "regions": {
+        "content": {
+          "colors": 224,
+          "non_dominant_fraction": 0.1123
+        }
+      }
+    }
+  },
+  "remote_requests": [],
+  "console_errors": []
+}

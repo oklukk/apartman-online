@@ -83,3 +83,10 @@
 - `apartman_timed_learner` sadece iki dar kapalı işlem içindir; API/personel/service_role'a verme. Auth HTTP+SQL session, üyelik, yaptırım ve cüzdan denetimleri korunur. Deferred A1/makbuz kontrolleri dar owner kabuğunda doğrulanır; tablo izinlerini açma.
 - `preview:timed` sentetik kimlikli yerel laboratuvar, `test:timed-auth` gerçek disposable GoTrue kabulüdür. Test saati sahibin yalnız disposable DB'de değiştirdiği fonksiyondur; istemci tarihi/GUC ile üretim süresi atlanamaz.
 - `test:timed`, `test:timed-ui`, `test:timed-auth`, populated upgrade ve mevcut paketler korunur. Üretim App/navigasyonu, gerçek NPC, canlı migration/XP/OP/seed/deploy ayrı onay olmadan açılmaz.
+
+## Kitap ve çift envanter
+
+- Güncel ana daldaki süreli öğrenme erişimi19–22 tarihsel kapalı prototipten sonraki ayrı rollout'tur; bu görev canlı erişimi/XP politikasını değiştirmez. Yeni envanter migration'ı ayrıca onaylanmadan uygulanmaz.
+- `inventory_items` tek fiziksel eşya kaydı; `timed_library` doğrulanmış kitap lisansıdır. İkinci OP/XP bakiyesi veya paralel sahiplik deposu ekleme. Satın alma ödeme+lisans+eşya olarak atomik; dolu karakterde sessiz home fallback yoktur.
+- Kapasite `Σ(birim×adet)`; karakter10/daire50 yapılandırması pozitif tam sayıdır. Backend kontrollerini veya ortak runtime→building→üyelik→yaptırım→actor kilit sırasını aşma. Aktif okunan kitap taşınmaz; eski daire konteyneri yeni üyeliğe otomatik devredilmez.
+- `test:books`, `test:inventory`, `test:inventory-ui`, `test:inventory-auth` korunur. Eski22 migration hash'leri değişmez. `preview:inventory` ile upgrade testi aynı disposable DB'yi kullandığından sırayla çalıştır; canlı snapshot/finalize RPC'sini salt okunur denetim diye çağırma.

@@ -1,5 +1,7 @@
 # APARTMAN v0.2
 
+Kitap/öğrenme kabul düzeltmeleri ve 10/50 birim karakter/daire envanteri: [iki aşamalı teknik teslim](docs/INVENTORY.md). Bu belge canlı migration veya yayın yapıldığı anlamına gelmez.
+
 UI/UX v1 sunum iyileştirmeleri, test sonuçları ve bekleyen tarayıcı kontrol listesi: [UI yenileme notları](docs/UI_REFRESH_V1.md).
 
 Çınar Apartmanı'nda gerçek oyuncuların birlikte yaşadığı, Türkçe metin ve menü tabanlı online oyunun ilk sürümü. React + TypeScript + Vite, Supabase Auth/PostgreSQL/Realtime, GitHub Pages. Ayrı uygulama sunucusu veya ücretli kaynak gerekmez.
