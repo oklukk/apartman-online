@@ -81,8 +81,11 @@ try{
   await assert.rejects(()=>db.query('delete from private.character_journal where actor_id=$1',[a.actor]));
   for(const row of(await db.query("select relname,relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private'and(relname like 'timed_%'or relname='character_journal')and relkind='r'")).rows)assert.equal(row.relrowsecurity,true,row.relname);
  });
- await check('diary is resident-visible only; unknown/former resident leaks no private profile data',async()=>{
+ await check('diary is resident-visible only; unknown/foreign/former resident leaks no private profile data',async()=>{
   const unknown=await view(db,a,crypto.randomUUID());assert.equal(unknown.unavailable,true);
+  await db.query('begin');const foreignBuilding=(await db.query("insert into public.buildings(slug,name)values('timed_foreign_fixture','Other test building')returning id")).rows[0].id;
+  const foreignHome=(await db.query('insert into public.apartments(building_id,number)values($1,1)returning id',[foreignBuilding])).rows[0].id;
+  await db.query('update public.memberships set building_id=$1,apartment_id=$2 where user_id=$3',[foreignBuilding,foreignHome,b.user]);assert.equal((await view(db,a,b.user)).unavailable,true);await db.query('rollback');
   await db.query('begin');await db.query('delete from public.memberships where user_id=$1',[b.user]);assert.equal((await view(db,a,b.user)).unavailable,true);await db.query('rollback');
  });
  await check('progress extends through levels4–10 using exact old thresholds, one canonical history and no mandatory exams',async()=>{
