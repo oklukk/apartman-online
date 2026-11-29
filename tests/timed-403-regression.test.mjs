@@ -15,5 +15,5 @@ test('both learning tabs mount independently and failed fetch is not shown as en
  const live=read('src/components/timed/LiveTimed.tsx');
  assert.match(app,/key=\{session\.user\.id \+ ':' \+ section\}/);
  assert.match(live,/Yetenek bilgileri yüklenemedi/);
- assert.match(live,/section==='skills'\?'Yetenekler':'Kitapçı \/ Kütüphane'/);
+ assert.match(live,/section==='skills'\?'Yetenekler':'Kitapçı'/);
 });
