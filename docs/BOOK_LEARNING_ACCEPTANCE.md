@@ -42,3 +42,9 @@ npm run build
 Güvenilir sahiplik ve makbuzlar yeni testlerde satır/hash karşılaştırmasıyla korunur. Belirsiz kayıt için varsayımsal kitap, yetenek veya tahsilat oluşturulmaz. Gerçek oyuncu backfill'i/seed'i yapılmadı. Kullanıcı eski hataların düzeldiğini onayladığından yeni bir canlı onarım istenmez.
 
 Aşama2 ayrı dal/PR'da mevcut envanteri10/50 birim, yapılandırılabilir ağırlık/adet, aktif okuma kilidi, güvenli satın alma/aktarım ve veri geçişi kurallarıyla tamamlayacaktır. Birleştirme/yayın ayrıca kullanıcı onayı ister.
+
+## Yayın öncesi gerçek HTTP kabulü
+
+Yerel Auth/PostgREST/Realtime kurulumu ve güncel kabul raporu bağımlı PR #36'daki `docs/INVENTORY_PRE_RELEASE.md` içindedir. Önceki SQL kimlik taklitleri gerçek HTTP kabulü olarak yeniden etiketlenmedi.
+
+`test:db` sohbet kontrolü artık yalnız `SUBSCRIBED` kanal katılımını yeterli saymaz; sunucunun `postgres_changes` için gönderdiği başarılı system ACK'ini de bekler. ACK gelmeden gönderilen ilk mesaj, test ortamının CDC aboneliği henüz kurulmadığında kaçabiliyordu. Zaman aşımı ve hata kontrolleri korunur; gerçek mesaj alma şartı kaldırılmaz. Bu değişiklik yalnız testin hazır olma koşuludur, üretim sohbet kodunu değiştirmez.

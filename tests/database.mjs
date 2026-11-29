@@ -179,17 +179,26 @@ try {
             },
           );
         await new Promise((res, rej) => {
+          let joined = false, postgresReady = false;
           const timeout = setTimeout(
-            () => rej(Error("subscribe timeout")),
+            () => rej(Error("PostgreSQL CDC acknowledgement timeout")),
             15000,
           );
+          const ready = () => {
+            if (joined && postgresReady) { clearTimeout(timeout); res(); }
+          };
+          // Channel join is not the PostgreSQL subscription acknowledgement.
+          // Wait for the server's CDC system ACK before sending the first row.
+          channel.on("system", {}, (payload) => {
+            if (payload.extension === "postgres_changes") {
+              if (payload.status === "ok") { postgresReady = true; ready(); }
+              else { clearTimeout(timeout); rej(Error("PostgreSQL CDC subscription rejected")); }
+            }
+          });
           channel.subscribe((s) => {
-            if (s === "SUBSCRIBED") {
-              clearTimeout(timeout);
-              res();
-            } else if (s === "CHANNEL_ERROR") {
-              clearTimeout(timeout);
-              rej(Error(s));
+            if (s === "SUBSCRIBED") { joined = true; ready(); }
+            else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") {
+              clearTimeout(timeout); rej(Error(s));
             }
           });
         });
