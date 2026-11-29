@@ -16,7 +16,7 @@ test('undiscovered skill is not displayed as known on skills screen',()=>{
  const skills=read('src/components/timed/TimedSkills.tsx');
  const screen=read('src/components/timed/LiveTimed.tsx');
  assert.match(skills,/data\.skill\.learned\?<>\n <article className="card timed-skill"/);
- assert.match(skills,/Henüz öğrenilmiş yeteneğin yok/);
+ assert.match(skills,/Henüz öğrenilmiş bir yeteneğin bulunmuyor\./);
  assert.match(skills,/Kitapçıya git/);
  assert.doesNotMatch(screen,/<p>İlk öğrenme alanı: Tesisatçılık<\/p>/);
 });

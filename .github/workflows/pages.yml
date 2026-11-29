@@ -47,6 +47,7 @@ jobs:
       - run: npm run test:xp-level
       - run: npm run test:xp-deferred
       - run: npm run test:timed
+      - run: npm run test:books
       - run: npm run test:learning-server
       - name: Disposable Supabase Auth HTTP acceptance (no hosted credentials)
         run: npm run test:timed-auth
