@@ -15,6 +15,8 @@ try{
  const render=(component,props)=>renderToStaticMarkup(React.createElement(component,props));
  const common={data,busy:false,onCommand:()=>{},onRefresh:()=>{}};
  const skill=render(TimedSkills,{...common,section:'skills'});assert.match(skill,/Öğrenildi/);assert.match(skill,/8 XP/);assert.match(skill,/%35/);assert.match(skill,/→ 2 XP/);assert.ok(!/Sınavı başlat|70 XP|110 XP|haftalık 7/.test(skill));
+ const unknown=render(TimedSkills,{...common,section:'skills',data:{...data,skill:{...data.skill,xp:0,level:0,learned:false}}});
+ assert.match(unknown,/Henüz öğrenilmiş bir yeteneğin bulunmuyor/);assert.ok(!unknown.includes('timed-skill'));assert.ok(!unknown.includes('Tesisatçılık'));assert.ok(!unknown.includes('Özel ders'));
  assert.match(render(TimedSkills,{...common,section:'library'}),/1\/3 okundu/);
  const closed=render(TimedSkills,{...common,section:'library',data:{...data,book:{...data.book,closed:true}}});assert.match(closed,/Bu kitap artık gelişimine katkı sağlamıyor/);assert.match(closed,/href="#\/profilim\/envanter"/);
  assert.match(render(CharacterJournal,{data}),/Hikâyen yeni başlıyor/);

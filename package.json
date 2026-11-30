@@ -31,7 +31,8 @@
     "test:timed": "node tests/timed-learning.mjs",
     "test:timed-ui": "tsc -p tsconfig.timed-preview.json && node tests/timed-ui.mjs",
     "test:timed-auth": "node tools/test-learning-auth.mjs --timed",
-    "test:timed-browser": "python3 tools/check-timed-preview.py"
+    "test:timed-browser": "python3 tools/check-timed-preview.py",
+    "test:books": "node tests/books.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",
