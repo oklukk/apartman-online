@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","include":["tests/fixtures/inventory-preview/entry.tsx","src/vite-env.d.ts"]}

@@ -31,6 +31,7 @@ test('inventory pages, shop and book ownership have separate navigation',()=>{
  assert.match(inventory,/rpc\('inventory_v1_move'/);
  assert.match(inventory,/rpc\('inventory_v1_snapshot'/);
  assert.match(inventory,/rpc\('timed_v1_command'/);
- assert.match(shop,/data\.book\.owned\?'Satın alındı/);
+ assert.match(shop,/data\.book\.status==='reading'/);
+ assert.match(shop,/Satın alındı/);
  assert.match(shop,/href="#\/profilim\/envanter"/);
 });

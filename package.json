@@ -32,7 +32,14 @@
     "test:timed-ui": "tsc -p tsconfig.timed-preview.json && node tests/timed-ui.mjs",
     "test:timed-auth": "node tools/test-learning-auth.mjs --timed",
     "test:timed-browser": "python3 tools/check-timed-preview.py",
-    "test:books": "node tests/books.mjs"
+    "test:books": "node tests/books.mjs",
+    "test:inventory": "node tests/inventory.mjs && node tests/inventory-upgrade.mjs",
+    "test:inventory-ui": "node tests/inventory-ui.mjs",
+    "test:inventory-auth": "node tools/test-learning-auth.mjs --inventory",
+    "preview:inventory": "node tools/serve-inventory-preview.mjs",
+    "test:inventory-browser": "python3 tools/check-inventory-preview.py",
+    "test:inventory-http": "node tools/inventory-acceptance/run.mjs --realtime-release",
+    "prepare:inventory-http": "node tools/inventory-acceptance/prepare.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",

@@ -4,6 +4,7 @@ import {execFile as runFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {randomBytes,createHmac} from 'node:crypto';
 import pg from 'pg';
+import {runInventoryAuth} from '../tests/inventory-auth.mjs';
 import {runTimedAuthAcceptance} from '../tests/timed-learning-auth.mjs';
 import {runAuthAcceptance} from '../tests/trusted-learning-auth.mjs';
 const file=promisify(runFile),created=[];let network=false,admin,db;
@@ -36,7 +37,8 @@ try{
  console.log('Disposable GoTrue ready; ephemeral credentials are not logged. No hosted traffic.');
  const config={db,issuer,serviceKey,anonKey,sign:payload=>sign(payload,secret)};
  await runAuthAcceptance(config);
- if(process.argv.includes('--timed'))await runTimedAuthAcceptance(config);
+ if(process.argv.includes('--timed')||process.argv.includes('--inventory'))await runTimedAuthAcceptance(config);
+ if(process.argv.includes('--inventory'))await runInventoryAuth(config);
 }finally{
  await db?.end().catch(()=>{});
  await admin?.end().catch(()=>{});

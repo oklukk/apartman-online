@@ -5,7 +5,7 @@ export interface PublicJournal {profileId?:string;username?:string;unavailable?:
 export interface TimedState extends PublicJournal {
  serverNow:string;profileId:string;username:string;walletBalance:number;
  skill:{code:string;name:string;level:number;xp:number;learned:boolean;nextXp:number|null};
- book:{owned:boolean;title:string;price:number;readCount:number;closed:boolean};
+ book:{owned:boolean;title:string;price:number;readCount:number;closed:boolean;location?:'carried'|'home'|null;status?:'not_owned'|'owned'|'reading'|'read';purchaseAvailable?:boolean};
  activities:{kind:ActivityKind;title:string;provider:string;hours:number;baseXp:number;cost:number;minLevel:number;maxLevel:number;todayCompletions:number;available:boolean}[];
  active:{id:string;kind:ActivityKind;title:string;startedAt:string;dueAt:string}|null;
 }
