@@ -1,5 +1,8 @@
 # Karakter ve daire envanteri — iki aşamalı teslim
 
+**Kontrollü hazırlık güncellemesi (30 Kasım):** #35 onayla `5ea6c3b` üzerinden main'e birleştirildi; #36 hedefi main olarak güncellendi ve açık/taslak kaldı. Aşağıdaki önceki kabul kayıtları tarihsel kanıttır. Güncel yedekleme, telafi ve manuel Pages kilidi [INVENTORY_ROLLOUT_PLAN.md](INVENTORY_ROLLOUT_PLAN.md) içindedir. Canlı migration/yayın yapılmadı.
+
+
 29 Kasım 2026. Bu belge geliştirme/izole kabul sonucudur; canlı migration veya yayın onayı değildir.
 
 ## Başlangıç ve bağımlılık

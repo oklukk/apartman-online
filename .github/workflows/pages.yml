@@ -6,6 +6,17 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: 'Ayrı yayın onayı alındıktan sonra seçin; varsayılan yalnız CI.'
+        type: boolean
+        required: false
+        default: false
+      release_sha:
+        description: 'Yayın için ayrıca onaylanmış tam main commit SHA (40 karakter).'
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -82,21 +93,54 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://rmoytuncahutqurttknt.supabase.co' }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_B0BmTUS__ifXxEUJSl7urA_Idnp1pYJ' }}
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+  release_guard:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
         with:
-          path: dist
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Yayın ve migration doğrulama işaretleri
+        env:
+          RELEASE_EVENT: ${{ github.event_name }}
+          RELEASE_REF: ${{ github.ref }}
+          RELEASE_REQUESTED: ${{ inputs.publish_pages }}
+          RELEASE_HEAD_SHA: ${{ github.sha }}
+          RELEASE_EXPECTED_SHA: ${{ inputs.release_sha }}
+          DB_PROJECT_REF: ${{ vars.PAGES_DB_PROJECT_REF }}
+          DB_MIGRATION_VERSION: ${{ vars.PAGES_DB_MIGRATION_VERSION }}
+          DB_MIGRATION_SHA256: ${{ vars.PAGES_DB_MIGRATION_SHA256 }}
+        run: node tools/check-pages-release.mjs
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [build, database]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_pages
+    needs: [build, database, release_guard]
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://rmoytuncahutqurttknt.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_B0BmTUS__ifXxEUJSl7urA_Idnp1pYJ' }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
       - name: Pages yapılandırması
         uses: actions/configure-pages@v5
       - name: Yayımla
